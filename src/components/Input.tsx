@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useId } from 'react';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -9,9 +11,16 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, helperText, className = '', id: providedId, ...props }, ref) => {
     const generatedId = useId();
-    const id = providedId || generatedId;
-    const errorId = `${id}-error`;
-    const helperId = `${id}-helper`;
+    const [id, setId] = React.useState<string | undefined>(providedId);
+
+    React.useEffect(() => {
+      if (!providedId) {
+        setId(generatedId);
+      }
+    }, [generatedId, providedId]);
+
+    const errorId = id ? `${id}-error` : undefined;
+    const helperId = id ? `${id}-helper` : undefined;
 
     const hasError = Boolean(error);
     const hasHelperText = Boolean(helperText);

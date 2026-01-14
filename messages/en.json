@@ -1,0 +1,23 @@
+{
+  "home": {
+    "title": "One-Time Secret",
+    "tabs": {
+      "share": "Share Secret",
+      "settings": "Settings"
+    },
+    "share": {
+      "secretLabel": "Secret Message",
+      "secretPlaceholder": "Enter your secret here...",
+      "secretHelper": "This message will be encrypted.",
+      "passphraseLabel": "Passphrase (optional)",
+      "passphrasePlaceholder": "••••••••",
+      "generateButton": "Generate Link"
+    },
+    "settings": {
+      "emailLabel": "Email Notification",
+      "emailPlaceholder": "name@example.com",
+      "emailHelper": "Receive an email when the secret is read.",
+      "burnLabel": "Burn after reading"
+    }
+  }
+}
