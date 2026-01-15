@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSecretUseCase } from '@/_domain/secrets';
+import { createSecretUseCase } from '@/_domain';
 import { SecretAlreadyExistsError } from '@/_domain/errors';
 
 export async function POST(request: Request) {

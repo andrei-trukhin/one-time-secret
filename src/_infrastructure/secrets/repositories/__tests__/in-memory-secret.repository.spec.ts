@@ -1,6 +1,6 @@
 import { InMemorySecretRepository } from '../in-memory-secret.repository';
-import { Secret } from '../../../../_domain/secrets/entities/secret.entity';
-import { SecretAlreadyExistsError } from '../../../../_domain/errors/secret-already-exists.error';
+import { Secret } from '@/_domain/secrets';
+import { SecretAlreadyExistsError } from '@/_domain/errors';
 
 describe('InMemorySecretRepository', () => {
   let repository: InMemorySecretRepository;
