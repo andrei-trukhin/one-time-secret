@@ -1,26 +1,35 @@
-import { encrypt, decrypt } from '../crypto';
+import { encrypt, decrypt, generateUriPart } from '../crypto';
 
 describe('crypto lib', () => {
   const secretText = 'Hello, this is a secret message!';
   const passphrase = 'my-secure-passphrase';
 
   it('should encrypt and decrypt a message without a passphrase', () => {
-    const { encryptedMessage, key } = encrypt(secretText);
+    const { encryptedMessage, key, hashedMessage } = encrypt(secretText);
     expect(encryptedMessage).toBeDefined();
     expect(key).toBeDefined();
+    expect(hashedMessage).toBeDefined();
     expect(encryptedMessage).not.toBe(secretText);
 
-    const decrypted = decrypt(encryptedMessage, key);
+    const decrypted = decrypt(encryptedMessage, key, undefined, hashedMessage);
     expect(decrypted).toBe(secretText);
   });
 
   it('should encrypt and decrypt a message with a passphrase', () => {
-    const { encryptedMessage, key } = encrypt(secretText, passphrase);
+    const { encryptedMessage, key, hashedMessage } = encrypt(secretText, passphrase);
     expect(encryptedMessage).toBeDefined();
     expect(key).toBeDefined();
+    expect(hashedMessage).toBeDefined();
 
-    const decrypted = decrypt(encryptedMessage, key, passphrase);
+    const decrypted = decrypt(encryptedMessage, key, passphrase, hashedMessage);
     expect(decrypted).toBe(secretText);
+  });
+
+  it('should fail to decrypt if hash does not match', () => {
+    const { encryptedMessage, key } = encrypt(secretText);
+    const wrongHash = 'wrong-hash';
+
+    expect(() => decrypt(encryptedMessage, key, undefined, wrongHash)).toThrow('Hashed message mismatch');
   });
 
   it('should fail to decrypt with wrong key', () => {
@@ -50,4 +59,5 @@ describe('crypto lib', () => {
     // Keys might also be different if no passphrase is used
     expect(res1.key).not.toBe(res2.key);
   });
+
 });
