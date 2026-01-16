@@ -1,14 +1,6 @@
 import {OneTimeSecretInput} from "@/components/OneTimeSecretInput";
-import {getDictionary} from "@/lib/get-dictionary";
 
-export default async function Home({
-                                       params,
-                                   }: {
-    params: Promise<{ locale: string }>;
-}) {
-    const {locale} = await params;
-    const dict = await getDictionary(locale as 'en');
-
+export default async function Home() {
     return (
         <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black p-8">
             <main
@@ -16,10 +8,10 @@ export default async function Home({
 
                 <div className="flex flex-col items-center gap-8 text-center sm:items-start sm:text-left w-full mt-12">
                     <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-                        {dict.home.title}
+                        One-Time Secret
                     </h1>
 
-                    <OneTimeSecretInput dict={dict}/>
+                    <OneTimeSecretInput />
                 </div>
 
             </main>

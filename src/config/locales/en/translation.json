@@ -29,6 +29,16 @@
     "settings": {
       "expirationLabel": "Expiration",
       "burnLabel": "Burn after reading"
+    },
+    "secret": {
+      "title": "Your Secret",
+      "notFound": "Secret not found or already burned.",
+      "passphraseRequired": "This secret is protected by a passphrase.",
+      "passphrasePlaceholder": "Enter passphrase",
+      "decryptButton": "Decrypt Secret",
+      "copyButton": "Copy to clipboard",
+      "copied": "Copied!",
+      "invalidPassphrase": "Invalid passphrase. Please try again."
     }
   }
 }

@@ -2,24 +2,20 @@
 
 import React, { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface GeneratedUrlProps {
   url: string;
-  copyLabel: string;
-  copiedLabel: string;
-  newSecretLabel?: string;
   onNewSecret?: () => void;
   className?: string;
 }
 
 export const GeneratedUrl: React.FC<GeneratedUrlProps> = ({
   url,
-  copyLabel,
-  copiedLabel,
-  newSecretLabel,
   onNewSecret,
   className = "",
 }) => {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -45,22 +41,22 @@ export const GeneratedUrl: React.FC<GeneratedUrlProps> = ({
           {copied ? (
             <>
               <Check className="w-3.5 h-3.5" />
-              {copiedLabel}
+              {t('home.share.copiedLabel')}
             </>
           ) : (
             <>
               <Copy className="w-3.5 h-3.5" />
-              {copyLabel}
+              {t('home.share.copyLabel')}
             </>
           )}
         </button>
       </div>
-      {onNewSecret && newSecretLabel && (
+      {onNewSecret && (
         <button
           onClick={onNewSecret}
           className="w-full h-10 border border-zinc-200 dark:border-zinc-800 text-zinc-950 dark:text-zinc-50 rounded-md font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
         >
-          {newSecretLabel}
+          {t('home.share.newSecretButton')}
         </button>
       )}
     </div>

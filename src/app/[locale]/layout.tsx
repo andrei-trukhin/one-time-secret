@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import React from "react";
-import {getDictionary} from "@/lib/get-dictionary";
+import { I18nProvider } from "@/components/I18nProvider";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const dict = await getDictionary(locale as 'en');
-  return {
-    title: dict.app.title,
-    description: dict.app.description,
-    icons: {
-      icon: "/favicon.ico",
-    },
-  };
-}
+export const metadata: Metadata = {
+  title: "One time secret - share you secrets securily",
+  description: "burn after read",
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
 
 export default async function RootLayout({
   children,
@@ -30,7 +22,9 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body className="antialiased">
-        {children}
+        <I18nProvider>
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

@@ -1,0 +1,176 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import { useCrypto } from "@/app/_hooks/useCrypto";
+import { apiService } from "@/lib/http.service";
+import { useParams } from "next/navigation";
+import { Check, Copy } from "lucide-react";
+import { Input } from "@/components/Input";
+import { useTranslation } from "react-i18next";
+
+interface SecretData {
+  type: 'plain-text' | 'json-object';
+  encryptedSecret: string;
+}
+
+export default function SecretDisplay() {
+  const { t } = useTranslation();
+  const params = useParams();
+  const uri = params.uri as string;
+  const { parseUriPart, decrypt } = useCrypto();
+  
+  const [secret, setSecret] = useState<string | null>(null);
+  const [secretData, setSecretData] = useState<SecretData | undefined>(undefined);
+  const [type, setType] = useState<'plain-text' | 'json-object' | null>(null);
+  const [passphrase, setPassphrase] = useState<string>('');
+  const [isLocked, setIsLocked] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isCopied, setIsCopied] = useState(false);
+
+  const { uniqueKey, key } = parseUriPart(decodeURIComponent(uri));
+
+  const fetchSecret = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const data = await apiService.fetch(`/api/v1/secret/key/${uniqueKey}`);
+      if (!data.ok) {
+        if (data.status === 404) {
+          setError(t('home.secret.notFound'));
+          setIsLoading(false);
+          return;
+        }
+      }
+      const secretData: SecretData = await data.json();
+      console.log('Fetched secret:', secretData);
+      return secretData;
+    } catch (err) {
+      console.error(err);
+      setError(t('home.secret.notFound'));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [uniqueKey, t]);
+
+  const decryptSecret = useCallback(async (providedPassphrase?: string) => {
+    if (secretData) {
+      try {
+        console.log('Decrypting secret...', key, providedPassphrase, uniqueKey);
+        const decrypted = await decrypt(secretData.encryptedSecret, key, providedPassphrase, uniqueKey);
+        setSecret(decrypted);
+        setIsLocked(false);
+        console.log('Decrypted secret:', decrypted);
+      } catch (err) {
+        console.info('Failed to decrypt secret:', (err as Error).message || 'Unknown error');
+        setIsLocked(true);
+        if (providedPassphrase) {
+          setError(t('home.secret.invalidPassphrase'));
+        }
+      }
+    }
+  }, [secretData, key, uniqueKey, decrypt, t]);
+
+  useEffect(() => {
+    fetchSecret().then((data) => {
+      console.log('Fetched secret data:', data);
+      setSecretData(data);
+    });
+  }, [fetchSecret]);
+
+  useEffect(() => {
+    decryptSecret();
+  }, [decryptSecret, secretData]);
+
+  const handleDecrypt = (e: React.FormEvent) => {
+    e.preventDefault();
+    decryptSecret(passphrase);
+  };
+
+  const handleCopy = () => {
+    if (secret) {
+      navigator.clipboard.writeText(secret);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center w-full max-w-md p-8">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-900 dark:border-zinc-50"></div>
+      </div>
+    );
+  }
+
+  if (error && !isLocked) {
+    return (
+      <div className="flex flex-col items-center justify-center w-full max-w-md p-8 text-center bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-lg">
+        <p className="text-red-500 font-medium">{error}</p>
+      </div>
+    );
+  }
+
+  if (isLocked) {
+    return (
+      <div className="flex flex-col gap-6 w-full max-w-md">
+        <div className="space-y-2">
+          <h2 className="text-xl font-semibold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+          <p className="text-zinc-500 text-sm">{t('home.secret.passphraseRequired')}</p>
+        </div>
+        <form onSubmit={handleDecrypt} className="flex flex-col gap-4">
+          <Input
+            type="password"
+            value={passphrase}
+            onChange={(e) => setPassphrase(e.target.value)}
+            placeholder={t('home.secret.passphrasePlaceholder')}
+            error={error || undefined}
+            autoFocus
+          />
+          <button
+            type="submit"
+            className="w-full bg-black dark:bg-zinc-50 text-white dark:text-black h-10 rounded-md font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+          >
+            {t('home.secret.decryptButton')}
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4 w-full max-w-md">
+      <div className="flex justify-between items-center">
+        <h2 className="text-xl font-semibold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+        <button
+          onClick={handleCopy}
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-950 dark:text-zinc-50 transition-colors"
+        >
+          {isCopied ? (
+            <>
+              <Check className="w-3.5 h-3.5" />
+              {t('home.secret.copied')}
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5" />
+              {t('home.secret.copyButton')}
+            </>
+          )}
+        </button>
+      </div>
+      
+      <div className="relative">
+        {type === 'json-object' ? (
+          <pre className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md overflow-x-auto text-sm font-mono text-zinc-800 dark:text-zinc-200">
+            {JSON.stringify(JSON.parse(secret || "{}"), null, 2)}
+          </pre>
+        ) : (
+          <div className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md whitespace-pre-wrap break-words text-sm text-zinc-800 dark:text-zinc-200">
+            {secret}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

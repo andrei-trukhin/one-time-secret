@@ -4,17 +4,15 @@ import React, { useState } from "react";
 import { Dropdown } from "@/components/Dropdown";
 import { SecretSettings, ExpirationValue } from "@/types/settings";
 import { EXPIRATION_OPTIONS } from "@/constants/expiration";
+import { useTranslation } from "react-i18next";
 
 interface SettingsTabProps {
-  dict: {
-    expirationLabel: string;
-    burnLabel: string;
-  };
   defaultSettings?: SecretSettings;
   onChange: (settings: SecretSettings) => void;
 }
 
-export const SettingsTab: React.FC<SettingsTabProps> = ({ dict, defaultSettings, onChange }) => {
+export const SettingsTab: React.FC<SettingsTabProps> = ({ defaultSettings, onChange }) => {
+  const { t } = useTranslation();
   const [expiration, setExpiration] = useState<ExpirationValue>(defaultSettings?.expiration || "1d");
   const [burnAfterReading, setBurnAfterReading] = useState(defaultSettings?.burnAfterReading || false);
 
@@ -31,10 +29,10 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ dict, defaultSettings,
   };
 
   return (
-    <div className="w-full max-w-sm space-y-4">
+    <div className="w-full max-sm space-y-4">
       <Dropdown
         id="expiration"
-        label={dict.expirationLabel}
+        label={t('home.settings.expirationLabel')}
         options={EXPIRATION_OPTIONS}
         value={expiration}
         onChange={handleExpirationChange}
@@ -48,7 +46,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ dict, defaultSettings,
           onChange={handleBurnChange}
         />
         <label htmlFor="burn" className="text-sm text-zinc-600 dark:text-zinc-400">
-          {dict.burnLabel}
+          {t('home.settings.burnLabel')}
         </label>
       </div>
     </div>

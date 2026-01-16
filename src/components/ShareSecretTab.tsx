@@ -5,26 +5,14 @@ import { Input } from "@/components/Input";
 import { Textarea } from "@/components/Textarea";
 import { Switcher } from "@/components/Switcher";
 import { JsonEditor } from "@/components/JsonEditor";
+import { useTranslation } from "react-i18next";
 
 interface ShareSecretTabProps {
-  dict: {
-    secretLabel: string;
-    secretPlaceholder: string;
-    secretHelper: string;
-    passphraseLabel: string;
-    passphrasePlaceholder: string;
-    generateButton: string;
-    modeText: string;
-    modeJson: string;
-    keyLabel: string;
-    valueLabel: string;
-    addLabel: string;
-    removeLabel: string;
-  };
   onGenerate: (secret: string | Record<string, string>, passphrase?: string) => void;
 }
 
-export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ dict, onGenerate }) => {
+export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ onGenerate }) => {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<"text" | "json">("text");
   const [secret, setSecret] = useState("");
   const [jsonSecret, setJsonSecret] = useState<Record<string, string>>({});
@@ -36,8 +24,8 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ dict, onGenerate
   };
 
   const modeOptions: [{ id: string; label: string }, { id: string; label: string }] = [
-    { id: "text", label: dict.modeText },
-    { id: "json", label: dict.modeJson },
+    { id: "text", label: t('home.share.modeText') },
+    { id: "json", label: t('home.share.modeJson') },
   ];
 
   return (
@@ -51,9 +39,9 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ dict, onGenerate
       {mode === "text" ? (
         <Textarea
           id="secret"
-          label={dict.secretLabel}
-          placeholder={dict.secretPlaceholder}
-          helperText={dict.secretHelper}
+          label={t('home.share.secretLabel')}
+          placeholder={t('home.share.secretPlaceholder')}
+          helperText={t('home.share.secretHelper')}
           value={secret}
           onChange={(e) => setSecret(e.target.value)}
           required
@@ -61,15 +49,15 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ dict, onGenerate
       ) : (
         <div className="space-y-1.5">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            {dict.secretLabel}
+            {t('home.share.secretLabel')}
           </label>
           <JsonEditor
             onChange={setJsonSecret}
             labels={{
-              key: dict.keyLabel,
-              value: dict.valueLabel,
-              add: dict.addLabel,
-              remove: dict.removeLabel,
+              key: t('home.share.keyLabel'),
+              value: t('home.share.valueLabel'),
+              add: t('home.share.addLabel'),
+              remove: t('home.share.removeLabel'),
             }}
           />
         </div>
@@ -77,8 +65,8 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ dict, onGenerate
 
       <Input
         id="passphrase"
-        label={dict.passphraseLabel}
-        placeholder={dict.passphrasePlaceholder}
+        label={t('home.share.passphraseLabel')}
+        placeholder={t('home.share.passphrasePlaceholder')}
         type="password"
         value={passphrase}
         onChange={(e) => setPassphrase(e.target.value)}
@@ -87,7 +75,7 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ dict, onGenerate
         type="submit"
         className="w-full h-10 bg-black dark:bg-white text-white dark:text-black rounded-md font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
       >
-        {dict.generateButton}
+        {t('home.share.generateButton')}
       </button>
     </form>
   );
