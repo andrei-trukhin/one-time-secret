@@ -18,9 +18,7 @@
       "generateButton": "Generate Link"
     },
     "settings": {
-      "emailLabel": "Email Notification",
-      "emailPlaceholder": "name@example.com",
-      "emailHelper": "Receive an email when the secret is read.",
+      "expirationLabel": "Expiration",
       "burnLabel": "Burn after reading"
     }
   }
