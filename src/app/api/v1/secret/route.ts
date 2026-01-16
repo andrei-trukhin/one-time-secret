@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    if (!body.key || !body.type || !body.encryptedSecret || !body.expirationDate) {
+    if (!body.key || !body.type || !body.encryptedSecret) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       key: body.key,
       type: body.type,
       encryptedSecret: body.encryptedSecret,
-      expirationDate: new Date(body.expirationDate),
+      expirationDate: body.expirationDate ? new Date(body.expirationDate) : undefined,
       burnAfterRead: body.burnAfterRead ?? false,
     });
 

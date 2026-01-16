@@ -17,7 +17,7 @@ describe('CreateSecretUseCase', () => {
   });
 
   it('should create and save a secret successfully', async () => {
-    const request: CreateSecretRequest = {
+    const request: Required<CreateSecretRequest> = {
       key: 'test-key',
       type: 'plain-text',
       encryptedSecret: 'encrypted-stuff',
@@ -41,6 +41,32 @@ describe('CreateSecretUseCase', () => {
     expect(savedSecret.type).toBe(request.type);
     expect(savedSecret.encryptedSecret).toBe(request.encryptedSecret);
     expect(savedSecret.burnAfterRead).toBe(request.burnAfterRead);
+  });
+
+  it('should create a secret with default expiration date if not provided', async () => {
+    const defaultMinutes = 120;
+    createSecretUseCase = new CreateSecretUseCase(mockSecretRepository, defaultMinutes);
+
+    const request: CreateSecretRequest = {
+      key: 'test-key',
+      type: 'plain-text',
+      encryptedSecret: 'encrypted-stuff',
+      burnAfterRead: true,
+    };
+
+    const now = Date.now();
+    jest.spyOn(Date, 'now').mockReturnValue(now);
+
+    const expectedExpiration = new Date(now + defaultMinutes * 60 * 1000);
+
+    mockSecretRepository.save.mockImplementation(async (secret) => secret);
+
+    const result = await createSecretUseCase.execute(request);
+
+    expect(result.expirationDate.getTime()).toBe(expectedExpiration.getTime());
+    expect(mockSecretRepository.save).toHaveBeenCalledTimes(1);
+
+    jest.restoreAllMocks();
   });
 
   it('should throw an error if repository save fails', async () => {
