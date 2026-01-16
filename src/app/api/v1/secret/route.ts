@@ -13,11 +13,22 @@ export async function POST(request: Request) {
       );
     }
 
+    let expirationDate: Date | undefined;
+    if (body.expirationDate) {
+      expirationDate = new Date(body.expirationDate);
+      if (Number.isNaN(expirationDate.getTime())) {
+        return NextResponse.json(
+          { error: 'Invalid expiration date' },
+          { status: 400 }
+        );
+      }
+    }
+
     const secret = await createSecretUseCase.execute({
       key: body.key,
       type: body.type,
       encryptedSecret: body.encryptedSecret,
-      expirationDate: body.expirationDate ? new Date(body.expirationDate) : undefined,
+      expirationDate,
       burnAfterRead: body.burnAfterRead ?? false,
     });
 
