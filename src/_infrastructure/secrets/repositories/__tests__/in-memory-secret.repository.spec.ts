@@ -60,31 +60,6 @@ describe('InMemorySecretRepository', () => {
     await expect(repository.save(secret2)).rejects.toThrow(SecretAlreadyExistsError);
   });
 
-  it('should update an existing secret if it has the same ID', async () => {
-    const secret = createTestSecret({ key: 'original-key' });
-    const savedSecret = await repository.save(secret);
-
-    const updatedSecret = Secret.create({
-      id: savedSecret.id,
-      key: 'updated-key',
-      type: 'json-object',
-      encryptedSecret: 'new-encrypted-stuff',
-      expirationDate: new Date(),
-      createdAt: new Date(),
-      burnAfterRead: true,
-    });
-
-    await repository.save(updatedSecret);
-
-    const foundById = await repository.findById(savedSecret.id);
-    expect(foundById?.key).toBe('updated-key');
-    expect(foundById?.type).toBe('json-object');
-
-    // Should be able to find it by new key
-    const foundByKey = await repository.findByKey('updated-key');
-    expect(foundByKey?.id).toBe(savedSecret.id);
-  });
-
   it('should delete a secret by ID', async () => {
     const secret = createTestSecret();
     const savedSecret = await repository.save(secret);

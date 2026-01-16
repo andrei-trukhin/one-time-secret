@@ -5,11 +5,11 @@ import { Secret } from '../entities/secret.entity';
  */
 export interface SecretRepository {
   /**
-   * Saves a secret to the repository.
+   * Creates a new secret in the repository.
    *
-   * @param secret - The secret entity to be saved.
+   * @param secret - The secret entity to be created.
    * @throws {SecretAlreadyExistsError} If a secret with the same key already exists.
-   * @returns A promise that resolves to the saved Secret entity.
+   * @returns A promise that resolves to the created Secret entity with an assigned ID.
    */
   save(secret: Secret): Promise<Secret>;
 

@@ -6,28 +6,24 @@ import {SecretAlreadyExistsError} from '@/_domain/errors';
  * Useful for testing and development purposes.
  */
 export class InMemorySecretRepository implements SecretRepository {
-    private secrets: Map<string, Secret> = new Map();
+    private readonly secrets: Map<string, Secret> = new Map();
 
     /**
-     * Saves a secret to the in-memory map.
-     * If the secret doesn't have an id, one is generated.
+     * Saves a new secret to the in-memory map.
+     * Generates a new ID for the secret.
      *
      * @param secret - The secret entity to be saved.
-     * @throws {SecretAlreadyExistsError} If a secret with the same key already exists and it's a new secret.
+     * @throws {SecretAlreadyExistsError} If a secret with the same key already exists.
      * @returns A promise that resolves to the saved Secret entity.
      */
     async save(secret: Secret): Promise<Secret> {
         const existingByKey = await this.findByKey(secret.key);
 
-        // If it's a new secret (no id) or a different secret with the same key
-        if (existingByKey && (!secret.id || existingByKey.id !== secret.id)) {
+        if (existingByKey) {
             throw new SecretAlreadyExistsError(secret.key);
         }
 
-        let id = secret.id;
-        if (!id) {
-            id = Math.random().toString(36).substring(2, 15);
-        }
+        const id = Math.random().toString(36).substring(2, 15);
 
         const secretToSave = Secret.create({
             id,
