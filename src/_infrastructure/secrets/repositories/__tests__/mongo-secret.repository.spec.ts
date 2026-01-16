@@ -1,7 +1,7 @@
-import {MongoClient, Collection, ObjectId, Db, UpdateResult, InsertOneResult, DeleteResult, MongoError} from 'mongodb';
-import { MongoSecretRepository, SecretDocument } from '../mongo-secret.repository';
-import { Secret } from '@/_domain/secrets';
-import { SecretAlreadyExistsError } from '@/_domain/errors';
+import {Collection, Db, DeleteResult, InsertOneResult, MongoClient, MongoError, ObjectId} from 'mongodb';
+import {MongoSecretRepository, SecretDocument} from '../mongo-secret.repository';
+import {Secret} from '@/_domain/secrets';
+import {SecretAlreadyExistsError} from '@/_domain/errors';
 
 describe('MongoSecretRepository', () => {
   let repository: MongoSecretRepository;

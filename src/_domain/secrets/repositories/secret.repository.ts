@@ -1,4 +1,4 @@
-import { Secret } from '../entities/secret.entity';
+import { Secret } from '@/_domain/secrets';
 
 /**
  * Interface for Secret Repository to manage Secret persistence.

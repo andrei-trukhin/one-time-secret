@@ -1,6 +1,6 @@
-import { CreateSecretUseCase, CreateSecretRequest } from '../create-secret.use-case';
-import { SecretRepository } from '../../repositories/secret.repository';
-import { Secret } from '../../entities/secret.entity';
+import { CreateSecretUseCase, CreateSecretRequest } from '@/_domain/secrets';
+import { SecretRepository } from '@/_domain/secrets';
+import { Secret } from '@/_domain/secrets';
 
 describe('CreateSecretUseCase', () => {
   let createSecretUseCase: CreateSecretUseCase;
