@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "jest"
+    "test": "jest",
+    "db:init": "mongosh ${MONGODB_URI:-mongodb://root:password@localhost:27017/admin} src/_infrastructure/database/init.mongo.js"
   },
   "dependencies": {
+    "mongodb": "^7.0.0",
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3"
