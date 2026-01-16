@@ -15,7 +15,16 @@
       "secretHelper": "This message will be encrypted.",
       "passphraseLabel": "Passphrase (optional)",
       "passphrasePlaceholder": "••••••••",
-      "generateButton": "Generate Link"
+      "generateButton": "Generate Link",
+      "modeText": "Text",
+      "modeJson": "JSON",
+      "keyLabel": "Key",
+      "valueLabel": "Value",
+      "addLabel": "Add pair",
+      "removeLabel": "Remove",
+      "copyLabel": "Copy",
+      "copiedLabel": "Copied",
+      "newSecretButton": "Generate New Secret"
     },
     "settings": {
       "expirationLabel": "Expiration",
