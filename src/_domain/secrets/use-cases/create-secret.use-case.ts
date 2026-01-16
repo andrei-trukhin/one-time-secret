@@ -1,5 +1,4 @@
-import { Secret, SecretType } from '../entities/secret.entity';
-import { SecretRepository } from '../repositories/secret.repository';
+import { Secret, SecretType, SecretRepository} from '@/_domain/secrets';
 
 export interface CreateSecretRequest {
   key: string;

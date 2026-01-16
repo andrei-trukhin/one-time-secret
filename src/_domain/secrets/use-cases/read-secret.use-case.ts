@@ -1,6 +1,5 @@
-import {Secret} from '../entities/secret.entity';
-import {SecretRepository} from '../repositories/secret.repository';
-import {SecretNotFoundError} from '../../errors/secret-not-found.error';
+import {Secret, SecretRepository} from '@/_domain/secrets';
+import {SecretNotFoundError} from '@/_domain/errors';
 
 export type ReadSecretResponse = Omit<Secret, 'id'>;
 
