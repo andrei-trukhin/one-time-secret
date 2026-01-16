@@ -16,7 +16,9 @@ export class MongoSecretRepository implements SecretRepository {
   private readonly dbName = 'one-time-secret';
   private readonly collectionName = 'secrets';
 
-  constructor(private readonly clientPromise: Promise<MongoClient>) {}
+  constructor(private readonly clientPromise: Promise<MongoClient>) {
+    console.info('MongoSecretRepository initialized');
+  }
 
   private async getCollection(): Promise<Collection<SecretDocument>> {
     const client = await this.clientPromise;

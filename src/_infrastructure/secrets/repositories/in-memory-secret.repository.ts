@@ -8,6 +8,10 @@ import {SecretAlreadyExistsError} from '@/_domain/errors';
 export class InMemorySecretRepository implements SecretRepository {
     private readonly secrets: Map<string, Secret> = new Map();
 
+    constructor() {
+        console.info('InMemorySecretRepository initialized');
+    }
+
     /**
      * Saves a new secret to the in-memory map.
      * Generates a new ID for the secret.
