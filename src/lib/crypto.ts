@@ -1,4 +1,7 @@
 import crypto from 'node:crypto';
+import { promisify } from 'node:util';
+
+const pbkdf2 = promisify(crypto.pbkdf2);
 
 const ALGORITHM = 'aes-256-gcm';
 const IV_LENGTH = 12;
@@ -27,29 +30,30 @@ function hash(text: string): string {
  * @param passphrase Optional passphrase for additional security.
  * @returns An object containing the hex-encoded encrypted message, the hex-encoded key, and the hash of the encrypted message.
  */
-export function encrypt(text: string, passphrase?: string): EncryptedData {
+export async function encrypt(text: string, passphrase?: string): Promise<EncryptedData> {
   const iv = crypto.randomBytes(IV_LENGTH);
   const salt = crypto.randomBytes(SALT_LENGTH);
-  let key: Buffer;
+  const masterKey = crypto.randomBytes(KEY_LENGTH);
+  let encryptionKey: Buffer;
 
   if (passphrase) {
-    key = crypto.pbkdf2Sync(passphrase, salt, ITERATIONS, KEY_LENGTH, 'sha512');
+    encryptionKey = await pbkdf2(passphrase, masterKey, ITERATIONS, KEY_LENGTH, 'sha512');
   } else {
-    key = crypto.randomBytes(KEY_LENGTH);
+    encryptionKey = masterKey;
   }
 
-  const cipher = crypto.createCipheriv(ALGORITHM, key, iv);
+  const cipher = crypto.createCipheriv(ALGORITHM, encryptionKey, iv);
   let encrypted = cipher.update(text, 'utf8', 'hex');
   encrypted += cipher.final('hex');
   const authTag = cipher.getAuthTag().toString('hex');
 
   // The output format: iv:salt:authTag:encryptedMessage
-  // We need to return the key used as well
+  // We need to return the masterKey used as well
   const encryptedMessage = `${iv.toString('hex')}:${salt.toString('hex')}:${authTag}:${encrypted}`;
   
   return {
     encryptedMessage,
-    key: key.toString('hex'),
+    key: masterKey.toString('hex'),
     hashedMessage: hash(encryptedMessage),
   };
 }
@@ -62,7 +66,7 @@ export function encrypt(text: string, passphrase?: string): EncryptedData {
  * @param hashedMessage Optional hash of the encrypted message to verify integrity.
  * @returns The decrypted string.
  */
-export function decrypt(encryptedData: string, keyHex: string, passphrase?: string, hashedMessage?: string): string {
+export async function decrypt(encryptedData: string, keyHex: string, passphrase?: string, hashedMessage?: string): Promise<string> {
   if (hashedMessage && hash(encryptedData) !== hashedMessage) {
     throw new Error('Hashed message mismatch');
   }
@@ -74,34 +78,27 @@ export function decrypt(encryptedData: string, keyHex: string, passphrase?: stri
   }
 
   const iv = Buffer.from(ivHex, 'hex');
-  const salt = Buffer.from(saltHex, 'hex');
   const authTag = Buffer.from(authTagHex, 'hex');
-  let key = Buffer.from(keyHex, 'hex');
+  const masterKey = Buffer.from(keyHex, 'hex');
+  let encryptionKey: Buffer;
 
   if (passphrase) {
-    // Verify that the key provided matches the one derived from passphrase and salt
-    const derivedKey = crypto.pbkdf2Sync(passphrase, salt, ITERATIONS, KEY_LENGTH, 'sha512');
-    if (derivedKey.toString('hex') !== keyHex) {
-      throw new Error('Invalid passphrase or key');
-    }
-    key = derivedKey;
+    encryptionKey = await pbkdf2(passphrase, masterKey, ITERATIONS, KEY_LENGTH, 'sha512');
+  } else {
+    encryptionKey = masterKey;
   }
 
-  const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
+  const decipher = crypto.createDecipheriv(ALGORITHM, encryptionKey, iv);
   decipher.setAuthTag(authTag);
   
-  let decrypted = decipher.update(encrypted, 'hex', 'utf8');
-  decrypted += decipher.final('utf8');
-  
-  return decrypted;
-}
-
-/**
- * Generates a URI part for the secret.
- * @param uniqueKey The unique key for the secret.
- * @param encryptedData The encrypted data object.
- * @returns The URI part.
- */
-export function generateUriPart(uniqueKey: string, encryptedData: { encryptedMessage: string }): string {
-  return `${uniqueKey}#${encryptedData.encryptedMessage}`;
+  try {
+    let decrypted = decipher.update(encrypted, 'hex', 'utf8');
+    decrypted += decipher.final('utf8');
+    return decrypted;
+  } catch (error) {
+    if (passphrase) {
+      throw new Error('Invalid passphrase or key');
+    }
+    throw error;
+  }
 }
