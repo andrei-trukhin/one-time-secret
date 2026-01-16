@@ -55,16 +55,6 @@ export function encrypt(text: string, passphrase?: string): EncryptedData {
 }
 
 /**
- * Generates a URI part for the encrypted message.
- * @param uniqueKey - The unique key to use in the URI part.
- * @param encryptedData The encrypted data object.
- * @returns A string to be used as a URI part.
- */
-export function generateUriPart(uniqueKey: string, encryptedData: EncryptedData): string {
-  return `${uniqueKey}#${encryptedData.encryptedMessage}`;
-}
-
-/**
  * Decrypts a string using AES-256-GCM.
  * @param encryptedData The hex-encoded encrypted message (iv:salt:authTag:encryptedMessage).
  * @param keyHex The hex-encoded key used for encryption.
@@ -104,4 +94,14 @@ export function decrypt(encryptedData: string, keyHex: string, passphrase?: stri
   decrypted += decipher.final('utf8');
   
   return decrypted;
+}
+
+/**
+ * Generates a URI part for the secret.
+ * @param uniqueKey The unique key for the secret.
+ * @param encryptedData The encrypted data object.
+ * @returns The URI part.
+ */
+export function generateUriPart(uniqueKey: string, encryptedData: { encryptedMessage: string }): string {
+  return `${uniqueKey}#${encryptedData.encryptedMessage}`;
 }

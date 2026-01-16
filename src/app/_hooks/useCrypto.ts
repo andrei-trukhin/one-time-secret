@@ -10,8 +10,13 @@ export const useCrypto = () => {
     return decrypt(encryptedData, keyHex, passphrase);
   }, []);
 
+  const generateUriPart = useCallback((uniqueKey: string, encryptedData: {encryptedMessage: string}) => {
+    return `${uniqueKey}#${encryptedData.encryptedMessage}`;
+  }, []);
+
   return {
     encrypt: encryptMessage,
     decrypt: decryptMessage,
+    generateUriPart,
   };
 };
