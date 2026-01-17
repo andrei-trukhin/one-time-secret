@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/*/secret/'],
     },
-    sitemap: 'https://one-time-secret.com/sitemap.xml',
+    sitemap: 'https://one-time-secret.net/sitemap.xml',
   }
 }
