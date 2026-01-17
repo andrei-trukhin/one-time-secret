@@ -37,7 +37,8 @@
     },
     "secret": {
       "title": "Your Secret",
-      "notFound": "Secret not found or already burned.",
+      "notFound": "Secret Not Found",
+      "notFoundDescription": "This secret may have already been read or it never existed.",
       "passphraseRequired": "This secret is protected by a passphrase.",
       "passphrasePlaceholder": "Enter passphrase",
       "decryptButton": "Decrypt Secret",

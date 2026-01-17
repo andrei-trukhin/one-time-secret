@@ -9,6 +9,8 @@ import {Input} from "@/components/Input";
 import {useTranslation} from "react-i18next";
 import {JsonObjectSecret} from "@/components/JsonObjectSecret";
 import {PlainTextSecret} from "@/components/PlainTextSecret";
+import {ErrorDisplay} from "@/components/ErrorDisplay";
+import {SecretNotFound} from "@/components/SecretNotFound";
 
 interface SecretResponse {
   type: 'plain-text' | 'json-object';
@@ -107,10 +109,17 @@ export default function SecretDisplay() {
   }
 
   if (error && !isLocked) {
+    if (error === t('home.secret.notFound')) {
+      return (
+          <div className="flex flex-col items-center justify-center w-full">
+            <SecretNotFound/>
+          </div>
+      );
+    }
     return (
-      <div className="flex flex-col items-center justify-center w-full max-w-md p-8 text-center bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-lg">
-        <p className="text-red-500 font-medium">{error}</p>
-      </div>
+        <div className="flex flex-col items-center justify-center w-full">
+          <ErrorDisplay message={error}/>
+        </div>
     );
   }
 
