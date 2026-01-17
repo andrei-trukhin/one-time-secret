@@ -9,7 +9,11 @@ export function proxy(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   )
 
-  if (pathnameHasLocale) return
+  if (
+    pathnameHasLocale || 
+    pathname === '/robots.txt' || 
+    pathname === '/sitemap.xml'
+  ) return
 
   // Always rewrite to the default locale if no locale is present
   request.nextUrl.pathname = pathname === '/' 
@@ -22,7 +26,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Skip all internal paths (_next), API routes and images
-    '/((?!_next|api|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp)$).*)',
+    '/((?!_next|api|favicon.ico|robots\\.txt|sitemap\\.xml|.*\\.(?:png|jpg|jpeg|gif|svg|webp)$).*)',
     // Optional: only run on root (/) URL
     // '/'
   ],
