@@ -7,6 +7,6 @@ const dictionaries = {
 }
 
 export const getDictionary = async (locale: Locale) => {
-  if (locale === 'ru') return dictionaries.ru()
+  // if (locale === 'ru') return dictionaries.ru()
   return dictionaries.en()
 }
