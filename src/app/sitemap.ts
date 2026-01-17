@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { locales } from '@/config/i18n'
 
-const BASE_URL = 'https://one-time-secret.com'
+const BASE_URL = 'https://one-time-secret.net'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ['', '/about', '/privacy']
