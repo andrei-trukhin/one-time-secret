@@ -1,0 +1,11 @@
+{
+  "about": {
+    "title": "About One-Time Secret",
+    "description": "One-Time Secret is a secure way to share sensitive information. Once a secret is read, it is permanently deleted from our servers.",
+    "howItWorks": "How it works",
+    "step1": "You enter a secret and (optionally) a passphrase.",
+    "step2": "We encrypt the secret in your browser and store it securely.",
+    "step3": "You share the link with the recipient.",
+    "step4": "Once the recipient opens the link, the secret is decrypted and then deleted."
+  }
+}

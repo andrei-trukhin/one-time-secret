@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import React from "react";
 import { I18nProvider } from "@/components/I18nProvider";
+import { Locale } from "@/config/i18n";
 
 export const metadata: Metadata = {
   title: "One time secret - share you secrets securily",
@@ -16,7 +17,7 @@ export default async function RootLayout({
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: Locale }>;
 }>) {
   const { locale } = await params;
   return (

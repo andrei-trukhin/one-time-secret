@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-
-const locales = ['en']
+import { locales, defaultLocale } from '@/config/i18n'
 
 export function proxy(request: NextRequest) {
   // Check if there is any supported locale in the pathname
@@ -12,17 +11,12 @@ export function proxy(request: NextRequest) {
 
   if (pathnameHasLocale) return
 
-  const locale = 'en'
-
-  // Rewrite to 'en' if the request is for the root path
-  if (pathname === '/') {
-    request.nextUrl.pathname = `/en`
-    return NextResponse.rewrite(request.nextUrl)
-  }
-
-  // Redirect if there is no locale for other paths
-  request.nextUrl.pathname = `/${locale}${pathname}`
-  return NextResponse.redirect(request.nextUrl)
+  // Always rewrite to the default locale if no locale is present
+  request.nextUrl.pathname = pathname === '/' 
+    ? `/${defaultLocale}` 
+    : `/${defaultLocale}${pathname}`
+    
+  return NextResponse.rewrite(request.nextUrl)
 }
 
 export const config = {

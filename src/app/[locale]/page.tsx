@@ -1,6 +1,11 @@
 import {OneTimeSecretInput} from "@/components/OneTimeSecretInput";
 import {Header} from "@/components/Header";
 import {Subheader} from "@/components/Subheader";
+import {locales} from "@/config/i18n";
+
+export async function generateStaticParams() {
+    return locales.map((locale) => ({ locale }))
+}
 
 export default async function Home() {
     return (
