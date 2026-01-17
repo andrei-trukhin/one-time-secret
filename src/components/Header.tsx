@@ -3,11 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
+import { locales, localeMetadata } from "@/config/i18n";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 
 export function Header() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { locale } = useParams();
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
@@ -15,6 +18,13 @@ export function Header() {
     { label: t("common.nav.about"), href: `/${locale}/about` },
     { label: t("common.nav.privacy"), href: `/${locale}/privacy` },
   ];
+
+  const getTranslatedPath = (targetLocale: string) => {
+    if (!pathname) return `/${targetLocale}`;
+    const segments = pathname.split("/");
+    segments[1] = targetLocale;
+    return segments.join("/");
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-zinc-100 bg-white/80 backdrop-blur-md dark:border-zinc-900 dark:bg-black/80">
@@ -29,17 +39,23 @@ export function Header() {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex md:items-center md:gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden md:flex md:items-center md:gap-8">
+          <nav className="flex items-center gap-8">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center border-l border-zinc-100 pl-8 dark:border-zinc-900">
+            <LocaleSwitcher />
+          </div>
+        </div>
 
         {/* Mobile Menu Button */}
         <div className="flex md:hidden">
@@ -96,6 +112,28 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+          </div>
+          <div className="border-t border-zinc-100 px-4 py-4 dark:border-zinc-900">
+            <div className="flex flex-col gap-2">
+              {locales.map((loc) => (
+                <Link
+                  key={loc}
+                  href={getTranslatedPath(loc)}
+                  onClick={() => {
+                    i18n.changeLanguage(loc);
+                    setIsMenuOpen(false);
+                  }}
+                  className={`flex items-center gap-3 rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                    locale === loc
+                      ? "bg-zinc-100 text-black dark:bg-zinc-900 dark:text-white"
+                      : "text-zinc-600 hover:bg-zinc-50 hover:text-black dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
+                  }`}
+                >
+                  <span className="text-xl">{localeMetadata[loc].icon}</span>
+                  <span>{localeMetadata[loc].label}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       )}

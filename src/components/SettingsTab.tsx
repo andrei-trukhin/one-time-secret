@@ -28,12 +28,17 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ defaultSettings, onCha
     onChange({ expiration, burnAfterReading: value });
   };
 
+  const localizedExpirationOptions = EXPIRATION_OPTIONS.map(option => ({
+    ...option,
+    label: t(`home.settings.expirationOptions.${option.value}`)
+  }));
+
   return (
     <div className="w-full space-y-6">
       <Dropdown
         id="expiration"
         label={t('home.settings.expirationLabel')}
-        options={EXPIRATION_OPTIONS}
+        options={localizedExpirationOptions}
         value={expiration}
         onChange={handleExpirationChange}
       />

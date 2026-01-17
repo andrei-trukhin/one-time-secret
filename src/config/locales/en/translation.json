@@ -44,7 +44,13 @@
     },
     "settings": {
       "expirationLabel": "Expiration",
-      "burnLabel": "Burn after reading"
+      "burnLabel": "Burn after reading",
+      "expirationOptions": {
+        "1h": "1 hour",
+        "4h": "4 hours",
+        "1d": "1 day",
+        "7d": "7 days"
+      }
     },
     "secret": {
       "title": "Your Secret",
