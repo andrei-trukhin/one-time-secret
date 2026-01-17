@@ -8,8 +8,8 @@ export function SecretNotFound() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col items-center justify-center w-full max-w-md p-8 text-center animate-in fade-in zoom-in duration-300">
-      <div className="mb-6 p-4 bg-zinc-100 dark:bg-zinc-900 rounded-full">
+    <div className="flex flex-col items-center justify-center w-full max-w-md py-2 px-8 text-center animate-in fade-in zoom-in duration-300">
+      <div className="mb-4 p-4 bg-zinc-100 dark:bg-zinc-900 rounded-full">
         <SearchX className="w-12 h-12 text-zinc-400 dark:text-zinc-600" />
       </div>
       <h2 className="text-2xl font-bold text-black dark:text-zinc-50 mb-2">

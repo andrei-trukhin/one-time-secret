@@ -103,7 +103,7 @@ export default function SecretDisplay() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center w-full max-w-md p-8">
+      <div className="flex flex-col items-center justify-center w-full max-w-md py-2 px-8">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-900 dark:border-zinc-50"></div>
       </div>
     );
@@ -126,8 +126,8 @@ export default function SecretDisplay() {
 
   if (isLocked) {
     return (
-      <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
-        <div className="space-y-2">
+      <div className="flex flex-col gap-4 w-full max-w-lg mx-auto px-4 sm:px-0">
+        <div className="space-y-1">
           <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
           {secretResponse?.burnAfterRead && (
             <div className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
@@ -158,7 +158,7 @@ export default function SecretDisplay() {
   }
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
+    <div className="flex flex-col gap-4 w-full max-w-lg mx-auto px-4 sm:px-0">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div className="space-y-1">
           <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
