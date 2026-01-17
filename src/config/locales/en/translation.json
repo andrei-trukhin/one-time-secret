@@ -16,6 +16,7 @@
       "passphraseLabel": "Passphrase (optional)",
       "passphrasePlaceholder": "••••••••",
       "generateButton": "Generate Link",
+      "generating": "Generating...",
       "modeText": "Text",
       "modeJson": "JSON",
       "keyLabel": "Key",

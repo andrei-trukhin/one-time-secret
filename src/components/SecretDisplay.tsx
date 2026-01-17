@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { useCrypto } from "@/app/_hooks/useCrypto";
-import { apiService } from "@/lib/http.service";
-import { useParams } from "next/navigation";
-import { Check, Copy } from "lucide-react";
-import { Input } from "@/components/Input";
-import { useTranslation } from "react-i18next";
+import {useCallback, useEffect, useState} from "react";
+import {useCrypto} from "@/app/_hooks/useCrypto";
+import {apiService} from "@/lib/http.service";
+import {useParams} from "next/navigation";
+import {Check, Copy} from "lucide-react";
+import {Input} from "@/components/Input";
+import {useTranslation} from "react-i18next";
 
-interface SecretData {
+interface SecretResponse {
   type: 'plain-text' | 'json-object';
   encryptedSecret: string;
 }
@@ -20,7 +20,7 @@ export default function SecretDisplay() {
   const { parseUriPart, decrypt } = useCrypto();
   
   const [secret, setSecret] = useState<string | null>(null);
-  const [secretData, setSecretData] = useState<SecretData | undefined>(undefined);
+  const [secretResponse, setSecretResponse] = useState<SecretResponse | undefined>(undefined);
   const [type, setType] = useState<'plain-text' | 'json-object' | null>(null);
   const [passphrase, setPassphrase] = useState<string>('');
   const [isLocked, setIsLocked] = useState(false);
@@ -42,9 +42,9 @@ export default function SecretDisplay() {
           return;
         }
       }
-      const secretData: SecretData = await data.json();
-      console.log('Fetched secret:', secretData);
-      return secretData;
+      const secretResponse: SecretResponse = await data.json();
+      console.log('Fetched secret:', secretResponse);
+      return secretResponse;
     } catch (err) {
       console.error(err);
       setError(t('home.secret.notFound'));
@@ -54,10 +54,10 @@ export default function SecretDisplay() {
   }, [uniqueKey, t]);
 
   const decryptSecret = useCallback(async (providedPassphrase?: string) => {
-    if (secretData) {
+    if (secretResponse) {
       try {
         console.log('Decrypting secret...', key, providedPassphrase, uniqueKey);
-        const decrypted = await decrypt(secretData.encryptedSecret, key, providedPassphrase, uniqueKey);
+        const decrypted = await decrypt(secretResponse.encryptedSecret, key, providedPassphrase, uniqueKey);
         setSecret(decrypted);
         setIsLocked(false);
         console.log('Decrypted secret:', decrypted);
@@ -69,18 +69,18 @@ export default function SecretDisplay() {
         }
       }
     }
-  }, [secretData, key, uniqueKey, decrypt, t]);
+  }, [secretResponse, key, uniqueKey, decrypt, t]);
 
   useEffect(() => {
     fetchSecret().then((data) => {
       console.log('Fetched secret data:', data);
-      setSecretData(data);
+      setSecretResponse(data);
     });
   }, [fetchSecret]);
 
   useEffect(() => {
     decryptSecret();
-  }, [decryptSecret, secretData]);
+  }, [decryptSecret, secretResponse]);
 
   const handleDecrypt = (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,7 +166,8 @@ export default function SecretDisplay() {
             {JSON.stringify(JSON.parse(secret || "{}"), null, 2)}
           </pre>
         ) : (
-          <div className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md whitespace-pre-wrap break-words text-sm text-zinc-800 dark:text-zinc-200">
+            <div
+                className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md whitespace-pre-wrap wrap-break-word text-sm text-zinc-800 dark:text-zinc-200">
             {secret}
           </div>
         )}

@@ -5,37 +5,37 @@ import { ShareSecretTab } from "@/components/ShareSecretTab";
 import { SettingsTab } from "@/components/SettingsTab";
 import { GeneratedUrl } from "@/components/GeneratedUrl";
 import { SecretSettings } from "@/types/settings";
+import { SecretData } from "@/types/secret";
 import React, { useState } from "react";
 import { useCrypto } from "@/app/_hooks/useCrypto";
+import { useExpiration } from "@/app/_hooks/useExpiration";
 import { apiService } from "@/lib/http.service";
 import { useTranslation } from "react-i18next";
 
 export const OneTimeSecretInput: React.FC = () => {
   const { t } = useTranslation();
   const { encrypt, generateUriPart } = useCrypto();
+  const { calculateExpirationDate } = useExpiration();
   const [settings, setSettings] = useState<SecretSettings>({
     burnAfterReading: true,
     expiration: '1d',
+  });
+  const [secretData, setSecretData] = useState<SecretData>({
+    secret: "",
   });
   const [generatedUrl, setGeneratedUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleGenerate = async (secret: string | Record<string, string>, passphrase?: string) => {
+  const handleGenerate = async () => {
+    const { secret, passphrase } = secretData;
     setIsLoading(true);
     setError(null);
     try {
       const secretString = typeof secret === 'string' ? secret : JSON.stringify(secret);
       const encryptedData = await encrypt(secretString, passphrase);
 
-      const expirationDate = new Date();
-      if (settings.expiration === '1h') {
-        expirationDate.setHours(expirationDate.getHours() + 1);
-      } else if (settings.expiration === '1d') {
-        expirationDate.setDate(expirationDate.getDate() + 1);
-      } else if (settings.expiration === '7d') {
-        expirationDate.setDate(expirationDate.getDate() + 7);
-      }
+      const expirationDate = calculateExpirationDate(settings.expiration);
 
       await apiService.post('/api/v1/secret', {
         key: encryptedData.hashedMessage,
@@ -58,6 +58,9 @@ export const OneTimeSecretInput: React.FC = () => {
 
   const handleReset = () => {
     setGeneratedUrl(null);
+    setSecretData({
+      secret: "",
+    });
   };
 
   const tabs = [
@@ -66,7 +69,8 @@ export const OneTimeSecretInput: React.FC = () => {
       label: t('home.tabs.share'),
       content: (
         <ShareSecretTab
-          onGenerate={handleGenerate}
+          data={secretData}
+          onChange={setSecretData}
         />
       ),
     },
@@ -85,11 +89,17 @@ export const OneTimeSecretInput: React.FC = () => {
   return (
     <div className="flex flex-col gap-6 w-full max-w-md">
       {!generatedUrl && (
-        <>
+        <div className="flex flex-col gap-6">
           <TabSlider tabs={tabs} />
+          <button
+            onClick={handleGenerate}
+            disabled={isLoading || (typeof secretData.secret === 'string' && !secretData.secret.trim()) || (typeof secretData.secret !== 'string' && Object.keys(secretData.secret).length === 0)}
+            className="w-full h-10 bg-black dark:bg-white text-white dark:text-black rounded-md font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? t('home.share.generating') : t('home.share.generateButton')}
+          </button>
           {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-          {isLoading && <p className="text-zinc-500 text-sm mt-2">Generating...</p>}
-        </>
+        </div>
       )}
       {generatedUrl && (
         <GeneratedUrl
