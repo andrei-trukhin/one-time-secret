@@ -7,5 +7,9 @@
     "step2": "We encrypt the secret in your browser and store it securely.",
     "step3": "You share the link with the recipient.",
     "step4": "Once the recipient opens the link, the secret is decrypted and then deleted."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "We value your privacy. Your secrets are encrypted in your browser and never stored in plain text on our servers. Once read, they are deleted forever."
   }
 }

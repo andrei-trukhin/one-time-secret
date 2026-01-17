@@ -3,6 +3,17 @@
     "title": "One time secret - share you secrets securily",
     "description": "burn after read"
   },
+  "common": {
+    "nav": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "about": "About"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "We value your privacy. Your secrets are encrypted in your browser and never stored in plain text on our servers. Once read, they are deleted forever."
+  },
   "home": {
     "title": "One-Time Secret",
     "header": {

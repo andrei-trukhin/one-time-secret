@@ -3,6 +3,7 @@ import "./globals.css";
 import React from "react";
 import { I18nProvider } from "@/components/I18nProvider";
 import { Locale } from "@/config/i18n";
+import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "One time secret - share you secrets securily",
@@ -24,6 +25,7 @@ export default async function RootLayout({
     <html lang={locale}>
       <body className="antialiased">
         <I18nProvider>
+          <Header />
           {children}
         </I18nProvider>
       </body>
