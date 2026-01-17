@@ -9,10 +9,10 @@ export async function generateStaticParams() {
 export default async function PrivacyPage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>
+  params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const dict: any = await getDictionary(locale)
+  const dict: any = await getDictionary(locale as Locale)
 
   return (
     <div className="flex min-h-[calc(100vh-64px)] justify-center bg-zinc-50 font-sans dark:bg-black sm:p-8">
