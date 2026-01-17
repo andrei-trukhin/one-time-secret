@@ -1,6 +1,6 @@
 import {OneTimeSecretInput} from "@/components/OneTimeSecretInput";
-import {Header} from "@/components/Header";
-import {Subheader} from "@/components/Subheader";
+import {Title} from "@/components/Title";
+import {Subtitle} from "@/components/Subtitle";
 import {locales} from "@/config/i18n";
 
 export async function generateStaticParams() {
@@ -15,8 +15,8 @@ export default async function Home() {
 
                 <div className="flex flex-col items-center gap-8 text-center w-full mt-8 sm:mt-12">
                     <div className="flex flex-col gap-2 items-center">
-                        <Header />
-                        <Subheader />
+                        <Title />
+                        <Subtitle />
                     </div>
 
                     <OneTimeSecretInput />

@@ -2,7 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 
-export function Subheader() {
+export function Subtitle() {
   const { t } = useTranslation();
   return (
     <p className="max-w-md text-zinc-500 dark:text-zinc-400 text-base sm:text-lg">
