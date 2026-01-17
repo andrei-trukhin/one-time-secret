@@ -28,7 +28,7 @@ export const Dropdown = React.forwardRef<HTMLSelectElement, DropdownProps>(
       .join(' ');
 
     return (
-      <div className="flex flex-col gap-1.5 w-full">
+      <div className="flex flex-col gap-1.5 w-full items-start">
         {label && (
           <label
             htmlFor={id}

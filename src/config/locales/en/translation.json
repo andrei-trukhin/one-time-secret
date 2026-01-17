@@ -5,6 +5,10 @@
   },
   "home": {
     "title": "One-Time Secret",
+    "header": {
+      "title": "One-Time Secret",
+      "subtitle": "Share secrets securely with a link that self-destructs after being read."
+    },
     "tabs": {
       "share": "Share Secret",
       "settings": "Settings"

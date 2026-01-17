@@ -58,7 +58,7 @@ export const JsonEditor: React.FC<JsonEditorProps> = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 w-full">
       {entries.map((entry) => (
         <div key={entry.id} className="flex flex-col sm:flex-row gap-2 items-start">
           <Input

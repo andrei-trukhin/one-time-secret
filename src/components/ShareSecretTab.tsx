@@ -50,7 +50,7 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }
           rows={6}
         />
       ) : (
-        <div className="space-y-3">
+        <div className="flex flex-col gap-1.5 w-full items-start">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
             {t('home.share.secretLabel')}
           </label>

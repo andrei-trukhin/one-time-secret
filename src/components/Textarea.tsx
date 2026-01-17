@@ -27,7 +27,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       .join(' ');
 
     return (
-      <div className="flex flex-col gap-1.5 w-full">
+      <div className="flex flex-col gap-1.5 w-full items-start">
         {label && (
           <label
             htmlFor={id}
@@ -43,7 +43,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={hasError ? 'true' : 'false'}
           aria-describedby={describedBy || undefined}
           className={`
-            flex min-h-[80px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm 
+            flex min-h-20 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm 
             ring-offset-white placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 
             focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed 
             disabled:opacity-50 dark:border-zinc-800 dark:bg-black dark:ring-offset-zinc-950 

@@ -37,11 +37,11 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ defaultSettings, onCha
         value={expiration}
         onChange={handleExpirationChange}
       />
-      <div className="flex items-center gap-3 p-1">
+      <div className="flex items-start gap-3 p-1">
         <input
           type="checkbox"
           id="burn"
-          className="w-5 h-5 rounded border-zinc-300 text-black focus:ring-black dark:border-zinc-700 dark:bg-black dark:checked:bg-zinc-50 dark:focus:ring-zinc-50 transition-colors"
+          className="mt-0.5 w-5 h-5 rounded border-zinc-300 text-black focus:ring-black dark:border-zinc-700 dark:bg-black dark:checked:bg-zinc-50 dark:focus:ring-zinc-50 transition-colors"
           checked={burnAfterReading}
           onChange={handleBurnChange}
         />
