@@ -1,15 +1,114 @@
 {
   "about": {
-    "title": "О One-Time Secret",
-    "description": "One-Time Secret — это безопасный способ передачи конфиденциальной информации. Как только секрет будет прочитан, он будет навсегда удален с наших серверов.",
-    "howItWorks": "Как это работает",
-    "step1": "Вы вводите секрет и (необязательно) парольную фразу.",
-    "step2": "Мы шифруем секрет в вашем браузере и надежно сохраняем его.",
-    "step3": "Вы делитесь ссылкой с получателем.",
-    "step4": "Как только получатель откроет ссылку, секрет будет расшифрован, а затем удален."
+    "title": "How It Works: Secure, Ephemeral, and Private",
+    "description": "Our platform is built with a \"zero-knowledge\" philosophy. This means that we have designed the system so that we can never see, access, or read your secrets. The entire process of encryption and decryption happens exclusively in your browser.",
+    "creationFlow": {
+      "title": "The Secret Creation Flow",
+      "description": "When you create a secret, your data never leaves your browser unencrypted.",
+      "steps": {
+        "inBrowserEncryption": {
+          "title": "In-Browser Encryption",
+          "description": "You type your secret message into our web interface. Before anything is sent to our servers, the application running in your browser generates a new, cryptographically strong, random encryption key."
+        },
+        "clientSideEncryption": {
+          "title": "Client-Side Encryption",
+          "description": "Your secret is immediately encrypted using this key and the AES-256-GCM encryption standard."
+        },
+        "secureStorage": {
+          "title": "Secure Storage",
+          "description": "Only the encrypted message is sent to our servers for storage. We have no way of decrypting it because we never receive the key."
+        },
+        "uniqueURL": {
+          "title": "The Unique URL",
+          "description": "A unique, shareable URL is generated for you. The decryption key is attached to this URL as a \"URL fragment\" (the part after the #). URL fragments are a special part of a URL that is only processed by the browser and is never transmitted to the server."
+        }
+      }
+    },
+    "retrievalFlow": {
+      "title": "The Secret Retrieval Flow",
+      "description": "Opening a secret is just as secure as creating one.",
+      "steps": {
+        "burnAfterReading": {
+          "title": "Burn After Reading",
+          "description": "By default, every secret is set to \"burn after reading.\" When the unique URL is visited for the first time, our server delivers the encrypted message to the browser and then immediately and permanently deletes it. If you need the secret to be accessible more than once, you can disable this feature during creation."
+        },
+        "inBrowserDecryption": {
+          "title": "In-Browser Decryption",
+          "description": "The application code running in the browser reads the decryption key from the URL fragment."
+        },
+        "revealingSecret": {
+          "title": "Revealing the Secret",
+          "description": "The key is used to decrypt the message, revealing the original secret to the recipient. This entire process happens locally, and the plaintext secret only ever exists on the recipient's machine."
+        }
+      }
+    },
+    "enhancedSecurity": {
+      "title": "Enhanced Security Features",
+      "description": "For an additional layer of protection, you can use these optional features.",
+      "features": {
+        "optionalPassphrase": {
+          "title": "Optional Passphrase",
+          "description": "You can choose to protect your secret with a passphrase.",
+          "points": [
+            "This passphrase is used as an additional input to the encryption algorithm.",
+            "It is never stored anywhere. We do not save it, and it is not part of the URL.",
+            "You are responsible for sharing this passphrase with your recipient through a separate, secure channel. Without it, the secret cannot be decrypted."
+          ]
+        },
+        "automaticExpiration": {
+          "title": "Automatic Expiration",
+          "description": "No secret should live forever.",
+          "points": [
+            "You can set an expiration time when creating a secret, ranging from a few minutes to several days.",
+            "If a secret is not viewed before its expiration time, it will be automatically and permanently deleted from our servers."
+          ]
+        }
+      }
+    }
   },
   "privacy": {
     "title": "Политика конфиденциальности",
-    "description": "Мы ценим вашу конфиденциальность. Ваши секреты шифруются в вашем браузере и никогда не хранятся в открытом виде на наших серверах. После прочтения они удаляются навсегда."
+    "effectiveDate": "Дата вступления в силу: 17 января 2026 г.",
+    "intro": "Наша приверженность вашей конфиденциальности лежит в основе всего, что мы делаем. Мы разработали этот сервис с нуля на основе архитектуры «zero-knowledge», чтобы ваши данные оставались вашими. Наша задача — защищать вашу конфиденциальность, а не извлекать выгоду из ваших данных.",
+    "summary": "Эта политика проста, потому что наш подход к вашим данным прост: мы их не собираем.",
+    "sections": [
+      {
+        "title": "1. Сбор персональных данных не осуществляется",
+        "content": "Мы не требуем от вас создания учетной записи и не собираем, не храним, не регистрируем и не обрабатываем никакую личную информацию. Это включает в себя, помимо прочего:",
+        "list": [
+          "Ваше имя",
+          "Ваш адрес электронной почты",
+          "Ваш IP-адрес",
+          "Информация о вашем местоположении",
+          "Информация о вашем браузере или устройстве"
+        ]
+      },
+      {
+        "title": "2. Создаваемые вами секреты",
+        "content": "Содержимое создаваемых вами секретов зашифровано сквозным шифрованием (end-to-end).",
+        "list": [
+          "Шифрование происходит в вашем браузере. Мы никогда не видим незашифрованное содержимое вашего секрета.",
+          "Мы храним только зашифрованные данные. Эти данные невозможно прочитать без уникального ключа дешифрования.",
+          "Ключ дешифрования доступен только во фрагменте URL-адреса (#), который никогда не отправляется на наши серверы.",
+          "Зашифрованные данные безвозвратно удаляются с наших серверов сразу после их просмотра или по истечении заданного времени действия."
+        ]
+      },
+      {
+        "title": "3. Отсутствие логов",
+        "content": "Мы не ведем никаких логов доступа или логов метаданных, которые могли бы быть связаны с вами или секретами, которые вы создаете и просматриваете. У нас нет записей о том, кто создал секрет, кто его просмотрел и когда к нему обращались."
+      },
+      {
+        "title": "4. Никаких файлов cookie или трекеров",
+        "content": "Этот веб-сайт не использует никакие файлы cookie для отслеживания, рекламные файлы cookie или сторонние аналитические службы (например, Google Analytics). Мы считаем, что ваша деятельность — это ваше дело, а не наше. Мы можем использовать необходимые функциональные файлы cookie, которые требуются для базовой работы сайта, но они не содержат никакой личной информации и не используются для целей отслеживания."
+      },
+      {
+        "title": "5. Никакой передачи данных третьим лицам",
+        "content": "Поскольку мы не собираем никакие персональные данные, у нас нет данных, которыми мы могли бы делиться, продавать или раскрывать третьим лицам."
+      },
+      {
+        "title": "6. Изменения в этой политике",
+        "content": "Мы можем время от времени обновлять эту Политику конфиденциальности. Любые изменения будут опубликованы на этой странице с обновленной датой вступления в силу. Мы рекомендуем вам периодически просматривать эту политику, чтобы оставаться в курсе того, как мы защищаем вашу конфиденциальность."
+      }
+    ]
   }
 }

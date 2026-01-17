@@ -1,15 +1,114 @@
 {
   "about": {
-    "title": "About One-Time Secret",
-    "description": "One-Time Secret is a secure way to share sensitive information. Once a secret is read, it is permanently deleted from our servers.",
-    "howItWorks": "How it works",
-    "step1": "You enter a secret and (optionally) a passphrase.",
-    "step2": "We encrypt the secret in your browser and store it securely.",
-    "step3": "You share the link with the recipient.",
-    "step4": "Once the recipient opens the link, the secret is decrypted and then deleted."
+    "title": "How It Works: Secure, Ephemeral, and Private",
+    "description": "Our platform is built with a \"zero-knowledge\" philosophy. This means that we have designed the system so that we can never see, access, or read your secrets. The entire process of encryption and decryption happens exclusively in your browser.",
+    "creationFlow": {
+      "title": "The Secret Creation Flow",
+      "description": "When you create a secret, your data never leaves your browser unencrypted.",
+      "steps": {
+        "inBrowserEncryption": {
+          "title": "In-Browser Encryption",
+          "description": "You type your secret message into our web interface. Before anything is sent to our servers, the application running in your browser generates a new, cryptographically strong, random encryption key."
+        },
+        "clientSideEncryption": {
+          "title": "Client-Side Encryption",
+          "description": "Your secret is immediately encrypted using this key and the AES-256-GCM encryption standard."
+        },
+        "secureStorage": {
+          "title": "Secure Storage",
+          "description": "Only the encrypted message is sent to our servers for storage. We have no way of decrypting it because we never receive the key."
+        },
+        "uniqueURL": {
+          "title": "The Unique URL",
+          "description": "A unique, shareable URL is generated for you. The decryption key is attached to this URL as a \"URL fragment\" (the part after the #). URL fragments are a special part of a URL that is only processed by the browser and is never transmitted to the server."
+        }
+      }
+    },
+    "retrievalFlow": {
+      "title": "The Secret Retrieval Flow",
+      "description": "Opening a secret is just as secure as creating one.",
+      "steps": {
+        "burnAfterReading": {
+          "title": "Burn After Reading",
+          "description": "By default, every secret is set to \"burn after reading.\" When the unique URL is visited for the first time, our server delivers the encrypted message to the browser and then immediately and permanently deletes it. If you need the secret to be accessible more than once, you can disable this feature during creation."
+        },
+        "inBrowserDecryption": {
+          "title": "In-Browser Decryption",
+          "description": "The application code running in the browser reads the decryption key from the URL fragment."
+        },
+        "revealingSecret": {
+          "title": "Revealing the Secret",
+          "description": "The key is used to decrypt the message, revealing the original secret to the recipient. This entire process happens locally, and the plaintext secret only ever exists on the recipient's machine."
+        }
+      }
+    },
+    "enhancedSecurity": {
+      "title": "Enhanced Security Features",
+      "description": "For an additional layer of protection, you can use these optional features.",
+      "features": {
+        "optionalPassphrase": {
+          "title": "Optional Passphrase",
+          "description": "You can choose to protect your secret with a passphrase.",
+          "points": [
+            "This passphrase is used as an additional input to the encryption algorithm.",
+            "It is never stored anywhere. We do not save it, and it is not part of the URL.",
+            "You are responsible for sharing this passphrase with your recipient through a separate, secure channel. Without it, the secret cannot be decrypted."
+          ]
+        },
+        "automaticExpiration": {
+          "title": "Automatic Expiration",
+          "description": "No secret should live forever.",
+          "points": [
+            "You can set an expiration time when creating a secret, ranging from a few minutes to several days.",
+            "If a secret is not viewed before its expiration time, it will be automatically and permanently deleted from our servers."
+          ]
+        }
+      }
+    }
   },
   "privacy": {
     "title": "Privacy Policy",
-    "description": "We value your privacy. Your secrets are encrypted in your browser and never stored in plain text on our servers. Once read, they are deleted forever."
+    "effectiveDate": "Effective Date: January 17, 2026",
+    "intro": "Our commitment to your privacy is at the core of everything we do. We have designed this service from the ground up with a \"zero-knowledge\" architecture to ensure that your data remains your own. Our business is protecting your privacy, not profiting from your data.",
+    "summary": "This policy is simple because our approach to your data is simple: we don't collect any.",
+    "sections": [
+      {
+        "title": "1. No Personal Data Collection",
+        "content": "We do not require you to create an account, and we do not collect, store, log, or process any personal information. This includes, but is not limited to:",
+        "list": [
+          "Your Name",
+          "Your Email Address",
+          "Your IP Address",
+          "Your Location Information",
+          "Your Browser or Device Information"
+        ]
+      },
+      {
+        "title": "2. The Secrets You Create",
+        "content": "The content of the secrets you create is end-to-end encrypted.",
+        "list": [
+          "Encryption happens in your browser. We never see the unencrypted content of your secret.",
+          "We only store the encrypted data. This data is unintelligible without the unique decryption key.",
+          "The decryption key is only available in the URL fragment (#), which is never sent to our servers.",
+          "The encrypted data is permanently deleted from our servers immediately after it is viewed or when its preset expiration time is reached."
+        ]
+      },
+      {
+        "title": "3. No Logs",
+        "content": "We do not maintain any access logs or metadata logs that could be tied to you or the secrets you create and view. We have no record of who created a secret, who viewed it, or when it was accessed."
+      },
+      {
+        "title": "4. No Cookies or Trackers",
+        "content": "This website does not use any tracking cookies, advertising cookies, or third-party analytics services (like Google Analytics). We believe your activity is your business, not ours. We may use essential, functional cookies that are necessary for the basic operation of the site, but these do not contain any personal information and are not used for tracking purposes."
+      },
+      {
+        "title": "5. No Data Sharing with Third Parties",
+        "content": "Since we do not collect any personal data, we have no data to share, sell, or disclose to any third parties."
+      },
+      {
+        "title": "6. Changes to This Policy",
+        "content": "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date. We encourage you to review this policy periodically to stay informed about how we are protecting your privacy."
+      }
+    ]
   }
 }
