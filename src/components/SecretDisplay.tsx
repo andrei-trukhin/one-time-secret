@@ -7,6 +7,8 @@ import {useParams} from "next/navigation";
 import {Check, Copy} from "lucide-react";
 import {Input} from "@/components/Input";
 import {useTranslation} from "react-i18next";
+import {JsonObjectSecret} from "@/components/JsonObjectSecret";
+import {PlainTextSecret} from "@/components/PlainTextSecret";
 
 interface SecretResponse {
   type: 'plain-text' | 'json-object';
@@ -43,6 +45,7 @@ export default function SecretDisplay() {
         }
       }
       const secretResponse: SecretResponse = await data.json();
+      setType(secretResponse.type);
       console.log('Fetched secret:', secretResponse);
       return secretResponse;
     } catch (err) {
@@ -162,14 +165,9 @@ export default function SecretDisplay() {
       
       <div className="relative">
         {type === 'json-object' ? (
-          <pre className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md overflow-x-auto text-sm font-mono text-zinc-800 dark:text-zinc-200">
-            {JSON.stringify(JSON.parse(secret || "{}"), null, 2)}
-          </pre>
+          <JsonObjectSecret secret={secret || ""} />
         ) : (
-            <div
-                className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md whitespace-pre-wrap wrap-break-word text-sm text-zinc-800 dark:text-zinc-200 min-h-25">
-            {secret}
-          </div>
+          <PlainTextSecret secret={secret || ""} />
         )}
       </div>
     </div>
