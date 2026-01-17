@@ -44,7 +44,8 @@
       "decryptButton": "Decrypt Secret",
       "copyButton": "Copy to clipboard",
       "copied": "Copied!",
-      "invalidPassphrase": "Invalid passphrase. Please try again."
+      "invalidPassphrase": "Invalid passphrase. Please try again.",
+      "burnAfterReadNotice": "This secret will be burned after reading."
     }
   }
 }

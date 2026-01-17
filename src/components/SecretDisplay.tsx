@@ -4,7 +4,7 @@ import {useCallback, useEffect, useState} from "react";
 import {useCrypto} from "@/app/_hooks/useCrypto";
 import {apiService} from "@/lib/http.service";
 import {useParams} from "next/navigation";
-import {Check, Copy} from "lucide-react";
+import {Check, Copy, Flame} from "lucide-react";
 import {Input} from "@/components/Input";
 import {useTranslation} from "react-i18next";
 import {JsonObjectSecret} from "@/components/JsonObjectSecret";
@@ -15,6 +15,7 @@ import {SecretNotFound} from "@/components/SecretNotFound";
 interface SecretResponse {
   type: 'plain-text' | 'json-object';
   encryptedSecret: string;
+  burnAfterRead: boolean;
 }
 
 export default function SecretDisplay() {
@@ -128,6 +129,12 @@ export default function SecretDisplay() {
       <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
         <div className="space-y-2">
           <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+          {secretResponse?.burnAfterRead && (
+            <div className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
+              <Flame className="w-4 h-4" />
+              <span className="text-sm font-medium">{t('home.secret.burnAfterReadNotice')}</span>
+            </div>
+          )}
           <p className="text-zinc-500 text-sm">{t('home.secret.passphraseRequired')}</p>
         </div>
         <form onSubmit={handleDecrypt} className="flex flex-col gap-4">
@@ -153,7 +160,15 @@ export default function SecretDisplay() {
   return (
     <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-        <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+        <div className="space-y-1">
+          <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+          {secretResponse?.burnAfterRead && (
+            <div className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
+              <Flame className="w-4 h-4" />
+              <span className="text-sm font-medium">{t('home.secret.burnAfterReadNotice')}</span>
+            </div>
+          )}
+        </div>
         <button
           onClick={handleCopy}
           className="flex items-center justify-center gap-2 text-sm px-4 py-2 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-950 dark:text-zinc-50 transition-colors active:scale-[0.98]"
