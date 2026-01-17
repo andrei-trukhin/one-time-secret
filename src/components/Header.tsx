@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useParams, usePathname } from "next/navigation";
 import { locales, localeMetadata } from "@/config/i18n";
@@ -32,9 +33,16 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href={`/${locale}`}
-            className="text-lg font-bold tracking-tight text-black dark:text-white"
+            className="flex items-center gap-2 text-lg font-bold tracking-tight text-black dark:text-white"
           >
-            One-Time Secret
+            <Image
+              src="/fav.png"
+              alt="One-Time Secret Logo"
+              width={32}
+              height={32}
+              className="rounded-lg"
+            />
+            <span>One-Time Secret</span>
           </Link>
         </div>
 

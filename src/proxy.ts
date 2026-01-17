@@ -21,8 +21,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next)
-    '/((?!_next|api|favicon.ico).*)',
+    // Skip all internal paths (_next), API routes and images
+    '/((?!_next|api|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp)$).*)',
     // Optional: only run on root (/) URL
     // '/'
   ],
