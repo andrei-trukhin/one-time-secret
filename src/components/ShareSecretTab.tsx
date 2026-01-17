@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import { SecretData } from "@/types/secret";
 import { Input } from "@/components/Input";
 import { Textarea } from "@/components/Textarea";
@@ -17,13 +17,13 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }
   const { t } = useTranslation();
   const [mode, setMode] = useState<"text" | "json">("text");
 
-  const handleSecretChange = (secret: string | Record<string, string>) => {
+  const handleSecretChange = useCallback((secret: string | Record<string, string>) => {
     onChange({ ...data, secret });
-  };
+  }, [onChange, data]);
 
-  const handlePassphraseChange = (passphrase: string) => {
+  const handlePassphraseChange = useCallback((passphrase: string) => {
     onChange({ ...data, passphrase: passphrase || undefined });
-  };
+  }, [onChange, data]);
 
   const modeOptions: [{ id: string; label: string }, { id: string; label: string }] = [
     { id: "text", label: t('home.share.modeText') },
@@ -31,7 +31,7 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }
   ];
 
   return (
-    <div className="w-full max-w-sm space-y-4">
+    <div className="w-full space-y-6">
       <Switcher
         options={modeOptions}
         activeId={mode}
@@ -47,9 +47,10 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }
           value={typeof data.secret === 'string' ? data.secret : ''}
           onChange={(e) => handleSecretChange(e.target.value)}
           required
+          rows={6}
         />
       ) : (
-        <div className="space-y-1.5">
+        <div className="space-y-3">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
             {t('home.share.secretLabel')}
           </label>

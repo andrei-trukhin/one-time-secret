@@ -29,23 +29,23 @@ export const GeneratedUrl: React.FC<GeneratedUrlProps> = ({
   };
 
   return (
-    <div className={`w-full space-y-2 ${className}`}>
-      <div className="relative flex items-center">
-        <div className="w-full h-10 px-3 py-2 text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-600 dark:text-zinc-400 truncate pr-24">
-          {url}
+    <div className={`w-full space-y-4 ${className}`}>
+      <div className="relative flex flex-col sm:flex-row gap-2">
+        <div className="flex-1 h-12 px-3 flex items-center text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-600 dark:text-zinc-400 overflow-hidden">
+          <span className="truncate w-full">{url}</span>
         </div>
         <button
           onClick={handleCopy}
-          className="absolute right-1 top-1 bottom-1 px-3 flex items-center gap-1.5 text-xs font-medium bg-black dark:bg-white text-white dark:text-black rounded-md hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+          className="h-12 sm:h-auto sm:px-4 flex items-center justify-center gap-2 text-sm font-semibold bg-black dark:bg-white text-white dark:text-black rounded-md hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors active:scale-[0.98]"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-4 h-4" />
               {t('home.share.copiedLabel')}
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="w-4 h-4" />
               {t('home.share.copyLabel')}
             </>
           )}
@@ -54,7 +54,7 @@ export const GeneratedUrl: React.FC<GeneratedUrlProps> = ({
       {onNewSecret && (
         <button
           onClick={onNewSecret}
-          className="w-full h-10 border border-zinc-200 dark:border-zinc-800 text-zinc-950 dark:text-zinc-50 rounded-md font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
+          className="w-full h-12 border border-zinc-200 dark:border-zinc-800 text-zinc-950 dark:text-zinc-50 rounded-md font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors active:bg-zinc-100 dark:active:bg-zinc-800"
         >
           {t('home.share.newSecretButton')}
         </button>

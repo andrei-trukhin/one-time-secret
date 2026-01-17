@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Input } from './Input';
 
 interface JsonEntry {
@@ -23,9 +23,8 @@ export const JsonEditor: React.FC<JsonEditorProps> = ({
   onChange, 
   labels = { key: 'Key', value: 'Value', add: 'Add pair', remove: 'Remove' } 
 }) => {
-  const [entries, setEntries] = useState<JsonEntry[]>([
-    { id: Math.random().toString(36).substr(2, 9), key: '', value: '' }
-  ]);
+  const [entries, setEntries] = useState<JsonEntry[]>([]);
+  const lastResultRef = useRef<string>('');
 
   useEffect(() => {
     const result: Record<string, string> = {};
@@ -34,18 +33,23 @@ export const JsonEditor: React.FC<JsonEditorProps> = ({
         result[entry.key] = entry.value;
       }
     });
-    onChange(result);
+    
+    const resultString = JSON.stringify(result);
+    if (resultString !== lastResultRef.current) {
+      lastResultRef.current = resultString;
+      onChange(result);
+    }
   }, [entries, onChange]);
 
   const addEntry = () => {
-    setEntries([...entries, { id: Math.random().toString(36).substr(2, 9), key: '', value: '' }]);
+    setEntries([...entries, { id: Math.random().toString(36).substring(2, 9), key: '', value: '' }]);
   };
 
   const removeEntry = (id: string) => {
     if (entries.length > 1) {
       setEntries(entries.filter(e => e.id !== id));
     } else {
-      setEntries([{ id: Math.random().toString(36).substr(2, 9), key: '', value: '' }]);
+      setEntries([{ id: Math.random().toString(36).substring(2, 9), key: '', value: '' }]);
     }
   };
 
@@ -56,25 +60,25 @@ export const JsonEditor: React.FC<JsonEditorProps> = ({
   return (
     <div className="space-y-4">
       {entries.map((entry) => (
-        <div key={entry.id} className="flex gap-2 items-start">
+        <div key={entry.id} className="flex flex-col sm:flex-row gap-2 items-start">
           <Input
             placeholder={labels.key}
             value={entry.key}
             onChange={(e) => updateEntry(entry.id, 'key', e.target.value)}
             required
-            className="flex-1"
+            className="w-full sm:flex-1"
           />
           <Input
             placeholder={labels.value}
             value={entry.value}
             onChange={(e) => updateEntry(entry.id, 'value', e.target.value)}
             required
-            className="flex-1"
+            className="w-full sm:flex-1"
           />
           <button
             type="button"
             onClick={() => removeEntry(entry.id)}
-            className="h-10 px-3 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-md transition-colors text-sm font-medium"
+            className="w-full sm:w-auto h-10 px-3 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-md transition-colors text-sm font-medium"
           >
             {labels.remove}
           </button>

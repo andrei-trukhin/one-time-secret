@@ -63,7 +63,7 @@ export const OneTimeSecretInput: React.FC = () => {
     });
   };
 
-  const tabs = [
+  const tabs = React.useMemo(() => [
     {
       id: "share",
       label: t('home.tabs.share'),
@@ -84,21 +84,23 @@ export const OneTimeSecretInput: React.FC = () => {
         />
       ),
     },
-  ];
+  ], [t, secretData, settings]);
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-md">
+    <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
       {!generatedUrl && (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-8">
           <TabSlider tabs={tabs} />
-          <button
-            onClick={handleGenerate}
-            disabled={isLoading || (typeof secretData.secret === 'string' && !secretData.secret.trim()) || (typeof secretData.secret !== 'string' && Object.keys(secretData.secret).length === 0)}
-            className="w-full h-10 bg-black dark:bg-white text-white dark:text-black rounded-md font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isLoading ? t('home.share.generating') : t('home.share.generateButton')}
-          </button>
-          {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+          <div className="flex flex-col gap-3">
+            <button
+              onClick={handleGenerate}
+              disabled={isLoading || (typeof secretData.secret === 'string' && !secretData.secret.trim()) || (typeof secretData.secret !== 'string' && Object.keys(secretData.secret).length === 0)}
+              className="w-full h-12 bg-black dark:bg-white text-white dark:text-black rounded-md font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base active:scale-[0.98]"
+            >
+              {isLoading ? t('home.share.generating') : t('home.share.generateButton')}
+            </button>
+            {error && <p className="text-red-500 text-sm text-center font-medium">{error}</p>}
+          </div>
         </div>
       )}
       {generatedUrl && (

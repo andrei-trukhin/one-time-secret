@@ -113,9 +113,9 @@ export default function SecretDisplay() {
 
   if (isLocked) {
     return (
-      <div className="flex flex-col gap-6 w-full max-w-md">
+      <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
         <div className="space-y-2">
-          <h2 className="text-xl font-semibold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+          <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
           <p className="text-zinc-500 text-sm">{t('home.secret.passphraseRequired')}</p>
         </div>
         <form onSubmit={handleDecrypt} className="flex flex-col gap-4">
@@ -129,7 +129,7 @@ export default function SecretDisplay() {
           />
           <button
             type="submit"
-            className="w-full bg-black dark:bg-zinc-50 text-white dark:text-black h-10 rounded-md font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+            className="w-full bg-black dark:bg-zinc-50 text-white dark:text-black h-12 rounded-md font-bold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors active:scale-[0.98]"
           >
             {t('home.secret.decryptButton')}
           </button>
@@ -139,21 +139,21 @@ export default function SecretDisplay() {
   }
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-md">
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl font-semibold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+    <div className="flex flex-col gap-6 w-full max-w-lg mx-auto px-4 sm:px-0">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-950 dark:text-zinc-50 transition-colors"
+          className="flex items-center justify-center gap-2 text-sm px-4 py-2 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-950 dark:text-zinc-50 transition-colors active:scale-[0.98]"
         >
           {isCopied ? (
             <>
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-4 h-4" />
               {t('home.secret.copied')}
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="w-4 h-4" />
               {t('home.secret.copyButton')}
             </>
           )}
@@ -167,7 +167,7 @@ export default function SecretDisplay() {
           </pre>
         ) : (
             <div
-                className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md whitespace-pre-wrap wrap-break-word text-sm text-zinc-800 dark:text-zinc-200">
+                className="w-full p-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md whitespace-pre-wrap break-words text-sm text-zinc-800 dark:text-zinc-200 min-h-[100px]">
             {secret}
           </div>
         )}

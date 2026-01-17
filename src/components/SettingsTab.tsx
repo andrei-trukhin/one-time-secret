@@ -29,7 +29,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ defaultSettings, onCha
   };
 
   return (
-    <div className="w-full max-sm space-y-4">
+    <div className="w-full space-y-6">
       <Dropdown
         id="expiration"
         label={t('home.settings.expirationLabel')}
@@ -37,15 +37,15 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ defaultSettings, onCha
         value={expiration}
         onChange={handleExpirationChange}
       />
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3 p-1">
         <input
           type="checkbox"
           id="burn"
-          className="w-4 h-4"
+          className="w-5 h-5 rounded border-zinc-300 text-black focus:ring-black dark:border-zinc-700 dark:bg-black dark:checked:bg-zinc-50 dark:focus:ring-zinc-50 transition-colors"
           checked={burnAfterReading}
           onChange={handleBurnChange}
         />
-        <label htmlFor="burn" className="text-sm text-zinc-600 dark:text-zinc-400">
+        <label htmlFor="burn" className="text-sm font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer select-none">
           {t('home.settings.burnLabel')}
         </label>
       </div>
