@@ -7,10 +7,22 @@ import {Footer} from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://one-time-secret.net"),
-  title: "One time secret - share you secrets securily",
-  description: "burn after read",
+  title: "One-Time Secret - Share your secrets securely",
+  description: "Share sensitive information securely with self-destructing links. Your secrets are encrypted and deleted after being read.",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/fav.png",
+  },
+  openGraph: {
+    title: "One-Time Secret - Share your secrets securely",
+    description: "Share sensitive information securely with self-destructing links.",
+    images: [
+      {
+        url: "/fav.png",
+        width: 512,
+        height: 512,
+        alt: "One-Time Secret Logo",
+      },
+    ],
   },
 };
 
