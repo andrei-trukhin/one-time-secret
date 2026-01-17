@@ -43,7 +43,7 @@ export function JsonObjectSecret({ secret }: JsonObjectSecretProps) {
   return (
     <div className="flex flex-col gap-3 w-full">
       {entries.map(([key, value]) => {
-        const stringValue = typeof value === "string" ? value : JSON.stringify(value);
+        const stringValue = value;
         return (
           <div
             key={key}
