@@ -8,6 +8,11 @@
       "home": "Home",
       "privacy": "Privacy",
       "about": "About"
+    },
+    "footer": {
+      "builtBy": "Built by Andrei Trukhin",
+      "buyMeCoffee": "Buy me a coffee",
+      "followLinkedIn": "Follow on LinkedIn"
     }
   },
   "privacy": {

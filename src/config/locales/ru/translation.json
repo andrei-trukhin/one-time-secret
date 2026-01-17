@@ -8,6 +8,11 @@
       "home": "Главная",
       "privacy": "Конфиденциальность",
       "about": "О сервисе"
+    },
+    "footer": {
+      "builtBy": "Разработано Андреем Трухиным",
+      "buyMeCoffee": "Купить мне кофе",
+      "followLinkedIn": "Подписаться в LinkedIn"
     }
   },
   "privacy": {
