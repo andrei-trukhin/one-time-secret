@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import "./globals.css";
 import React from "react";
-import { I18nProvider } from "@/components/I18nProvider";
-import { Locale } from "@/config/i18n";
-import { Header } from "@/components/Header";
+import {I18nProvider} from "@/components/I18nProvider";
+import {Header} from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "One time secret - share you secrets securily",
