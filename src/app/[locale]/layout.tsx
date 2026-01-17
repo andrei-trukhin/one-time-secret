@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "One-Time Secret - Share your secrets securely",
   description: "Share sensitive information securely with self-destructing links. Your secrets are encrypted and deleted after being read.",
   icons: {
-    icon: "/fav.png",
+    icon: "/favicon.ico",
   },
   openGraph: {
     title: "One-Time Secret - Share your secrets securely",
