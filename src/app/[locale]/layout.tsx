@@ -5,6 +5,7 @@ import {I18nProvider} from "@/components/I18nProvider";
 import {Header} from "@/components/Header";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://one-time-secret.com"),
   title: "One time secret - share you secrets securily",
   description: "burn after read",
   icons: {
