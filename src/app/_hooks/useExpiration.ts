@@ -4,7 +4,11 @@ import { ExpirationValue } from '@/types/settings';
 export const useExpiration = () => {
   const calculateExpirationDate = useCallback((expiration: ExpirationValue): Date => {
     const expirationDate = new Date();
-    if (expiration === '1h') {
+    if (expiration === '1m') {
+      expirationDate.setMinutes(expirationDate.getMinutes() + 1);
+    } else if (expiration === '3m') {
+      expirationDate.setMinutes(expirationDate.getMinutes() + 3);
+    } else if (expiration === '1h') {
       expirationDate.setHours(expirationDate.getHours() + 1);
     } else if (expiration === '4h') {
       expirationDate.setHours(expirationDate.getHours() + 4);

@@ -46,6 +46,8 @@
       "expirationLabel": "Expiration",
       "burnLabel": "Burn after reading",
       "expirationOptions": {
+        "1m": "1 minute",
+        "3m": "3 minutes",
         "1h": "1 hour",
         "4h": "4 hours",
         "1d": "1 day",
