@@ -1,6 +1,16 @@
 import SecretDisplay from "@/components/SecretDisplay";
+import {Locale, locales} from "@/config/i18n";
+import {notFound} from "next/navigation";
 
-export default async function Page() {
+export default async function Page({
+    params,
+}: {
+    params: Promise<{ locale: string; uri: string }>;
+}) {
+    const { locale } = await params;
+    if (!locales.includes(locale as Locale)) {
+        notFound();
+    }
     return (
         <div className="flex min-h-[calc(100vh-64px)] justify-center bg-zinc-50 font-sans dark:bg-black sm:p-8">
             <main

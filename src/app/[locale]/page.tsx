@@ -1,13 +1,22 @@
 import {OneTimeSecretInput} from "@/components/OneTimeSecretInput";
 import {Title} from "@/components/Title";
 import {Subtitle} from "@/components/Subtitle";
-import {locales} from "@/config/i18n";
+import {Locale, locales} from "@/config/i18n";
+import {notFound} from "next/navigation";
 
 export async function generateStaticParams() {
     return locales.map((locale) => ({ locale }))
 }
 
-export default async function Home() {
+export default async function Home({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    if (!locales.includes(locale as Locale)) {
+        notFound();
+    }
     return (
         <div className="flex min-h-[calc(100vh-64px)] justify-center bg-zinc-50 font-sans dark:bg-black sm:p-8">
             <main
