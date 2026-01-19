@@ -1,0 +1,80 @@
+{
+  "app": {
+    "title": "Secret à usage unique - partagez vos secrets en toute sécurité",
+    "description": "brûler après lecture"
+  },
+  "common": {
+    "nav": {
+      "home": "Accueil",
+      "privacy": "Confidentialité",
+      "about": "À propos"
+    },
+    "footer": {
+      "builtBy": "Créé par Andrei Trukhin",
+      "buyMeCoffee": "Offrez-moi un café",
+      "followLinkedIn": "Suivre sur LinkedIn"
+    }
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "description": "Nous respectons votre vie privée. Vos secrets sont chiffrés dans votre navigateur et ne sont jamais stockés en clair sur nos serveurs. Une fois lus, ils sont supprimés pour toujours."
+  },
+  "home": {
+    "title": "Secret à usage unique",
+    "header": {
+      "title": "Secret à usage unique",
+      "subtitle": "Partagez des secrets en toute sécurité avec un lien qui s'autodétruit après avoir été lu."
+    },
+    "tabs": {
+      "share": "Partager un secret",
+      "settings": "Paramètres"
+    },
+    "share": {
+      "secretLabel": "Message secret",
+      "secretPlaceholder": "Entrez votre secret ici...",
+      "secretHelper": "Ce message sera chiffré.",
+      "passphraseLabel": "Phrase de passe (facultatif)",
+      "passphrasePlaceholder": "••••••••",
+      "generateButton": "Générer le lien",
+      "generating": "Génération en cours...",
+      "modeText": "Texte",
+      "modeJson": "JSON",
+      "keyLabel": "Clé",
+      "valueLabel": "Valeur",
+      "addLabel": "Ajouter une paire",
+      "removeLabel": "Supprimer",
+      "copyLabel": "Copier",
+      "copiedLabel": "Copié",
+      "newSecretButton": "Générer un nouveau secret"
+    },
+    "settings": {
+      "expirationLabel": "Expiration",
+      "burnLabel": "Brûler après lecture",
+      "expirationOptions": {
+        "1m": "1 minute",
+        "3m": "3 minutes",
+        "1h": "1 heure",
+        "4h": "4 heures",
+        "1d": "1 jour",
+        "7d": "7 jours"
+      }
+    },
+    "secret": {
+      "title": "Votre secret",
+      "notFound": "Secret non trouvé",
+      "notFoundDescription": "Ce secret a peut-être déjà été lu ou n'a jamais existé.",
+      "passphraseRequired": "Ce secret est protégé par une phrase de passe.",
+      "passphrasePlaceholder": "Entrez la phrase de passe",
+      "decryptButton": "Déchiffrer le secret",
+      "copyButton": "Copier dans le presse-papiers",
+      "copied": "Copié !",
+      "invalidPassphrase": "Phrase de passe invalide. Veuillez réessayer.",
+      "burnAfterReadNotice": "Ce secret sera brûlé après lecture."
+    }
+  },
+  "notFound": {
+    "title": "404 - Page non trouvée",
+    "description": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "about": {
+    "title": "Cómo funciona: Seguro, Efímero y Privado",
+    "description": "Nuestra plataforma está construida con una filosofía de \"conocimiento cero\". Esto significa que hemos diseñado el sistema para que nunca podamos ver, acceder o leer tus secretos. Todo el proceso de cifrado y descifrado ocurre exclusivamente en tu navegador.",
+    "creationFlow": {
+      "title": "El Flujo de Creación de Secretos",
+      "description": "Cuando creas un secreto, tus datos nunca salen de tu navegador sin cifrar.",
+      "steps": {
+        "inBrowserEncryption": {
+          "title": "Cifrado en el Navegador",
+          "description": "Escribes tu mensaje secreto en nuestra interfaz web. Antes de que se envíe nada a nuestros servidores, la aplicación que se ejecuta en tu navegador genera una nueva clave de cifrado aleatoria y criptográficamente segura."
+        },
+        "clientSideEncryption": {
+          "title": "Cifrado del Lado del Cliente",
+          "description": "Tu secreto se cifra inmediatamente usando esta clave y el estándar de cifrado AES-256-GCM."
+        },
+        "secureStorage": {
+          "title": "Almacenamiento Seguro",
+          "description": "Solo el mensaje cifrado se envía a nuestros servidores para su almacenamiento. No tenemos forma de descifrarlo porque nunca recibimos la clave."
+        },
+        "uniqueURL": {
+          "title": "La URL Única",
+          "description": "Se genera una URL única y compartible para ti. La clave de descifrado se adjunta a esta URL como un \"fragmento de URL\" (la parte después del #). Los fragmentos de URL son una parte especial de una URL que solo procesa el navegador y nunca se transmite al servidor."
+        }
+      }
+    },
+    "retrievalFlow": {
+      "title": "El Flujo de Recuperación de Secretos",
+      "description": "Abrir un secreto es tan seguro como crearlo.",
+      "steps": {
+        "burnAfterReading": {
+          "title": "Quemar Después de Leer",
+          "description": "Por defecto, cada secreto está configurado para \"quemarse después de leerlo\". Cuando se visita la URL única por primera vez, nuestro servidor entrega el mensaje cifrado al navegador y luego lo elimina de forma inmediata y permanente. Si necesitas que el secreto sea accesible más de una vez, puedes desactivar esta función durante la creación."
+        },
+        "inBrowserDecryption": {
+          "title": "Descifrado en el Navegador",
+          "description": "El código de la aplicación que se ejecuta en el navegador lee la clave de descifrado del fragmento de la URL."
+        },
+        "revealingSecret": {
+          "title": "Revelando el Secreto",
+          "description": "La clave se utiliza para descifrar el mensaje, revelando el secreto original al destinatario. Todo este proceso ocurre localmente, y el secreto en texto plano solo existe en la máquina del destinatario."
+        }
+      }
+    },
+    "enhancedSecurity": {
+      "title": "Funciones de Seguridad Mejoradas",
+      "description": "Para una capa adicional de protección, puedes usar estas funciones opcionales.",
+      "features": {
+        "optionalPassphrase": {
+          "title": "Contraseña Opcional",
+          "description": "Puedes optar por proteger tu secreto con una contraseña.",
+          "points": [
+            "Esta contraseña se utiliza como una entrada adicional para el algoritmo de cifrado.",
+            "Nunca se almacena en ningún lugar. No la guardamos y no forma parte de la URL.",
+            "Eres responsable de compartir esta contraseña con tu destinatario a través de un canal seguro y separado. Sin ella, el secreto no se puede descifrar."
+          ]
+        },
+        "automaticExpiration": {
+          "title": "Expiración Automática",
+          "description": "Ningún secreto debería durar para siempre.",
+          "points": [
+            "Puedes establecer un tiempo de expiración al crear un secreto, que va desde unos pocos minutos hasta varios días.",
+            "Si un secreto no se ve antes de su tiempo de expiración, se eliminará automática y permanentemente de nuestros servidores."
+          ]
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "effectiveDate": "Fecha de Vigencia: 17 de enero de 2026",
+    "intro": "Nuestro compromiso con tu privacidad es el núcleo de todo lo que hacemos. Hemos diseñado este servicio desde cero con una arquitectura de \"conocimiento cero\" para garantizar que tus datos sigan siendo tuyos. Nuestro negocio es proteger tu privacidad, не beneficiarnos de tus datos.",
+    "summary": "Esta política es simple porque nuestro enfoque hacia tus datos es simple: no recopilamos ninguno.",
+    "sections": [
+      {
+        "title": "1. No Recopilación de Datos Personales",
+        "content": "No requerimos que crees una cuenta, y no recopilamos, almacenamos, registramos ni procesamos ninguna información personal. Esto incluye, entre otros:",
+        "list": [
+          "Tu Nombre",
+          "Tu Dirección de Correo Electrónico",
+          "Tu Dirección IP",
+          "Tu Información de Ubicación",
+          "La Información de Tu Navegador o Dispositivo"
+        ]
+      },
+      {
+        "title": "2. Los Secretos que Creas",
+        "content": "El contenido de los secretos que creas está cifrado de extremo a extremo.",
+        "list": [
+          "El cifrado ocurre en tu navegador. Nunca vemos el contenido sin cifrar de tu secreto.",
+          "Solo almacenamos los datos cifrados. Estos datos son ininteligibles sin la clave de descifrado única.",
+          "La clave de descifrado solo está disponible en el fragmento de la URL (#), que nunca se envía a nuestros servidores.",
+          "Los datos cifrados se eliminan permanentemente de nuestros servidores inmediatamente después de ser vistos o cuando se alcanza su tiempo de expiración preestablecido."
+        ]
+      },
+      {
+        "title": "3. Sin Registros",
+        "content": "No mantenemos ningún registro de acceso o de metadatos que pueda vincularse a ti o a los secretos que creas y ves. No tenemos registro de quién creó un secreto, quién lo vio o cuándo se accedió a él."
+      },
+      {
+        "title": "4. Sin Cookies ni Rastreadores",
+        "content": "Este sitio web no utiliza cookies de seguimiento, cookies de publicidad ni servicios de análisis de terceros (como Google Analytics). Creemos que tu actividad es tu asunto, no el nuestro. Podemos usar cookies funcionales esenciales que son necesarias para el funcionamiento básico del sitio, pero estas no contienen ninguna información personal y no se utilizan con fines de seguimiento."
+      },
+      {
+        "title": "5. No se Comparten Datos con Terceros",
+        "content": "Dado que no recopilamos ningún dato personal, no tenemos datos que compartir, vender o divulgar a terceros."
+      },
+      {
+        "title": "6. Cambios a esta Política",
+        "content": "Podemos actualizar esta Política de Privacidad de vez en cuando. Cualquier cambio se publicará en esta página con una fecha de vigencia actualizada. Te recomendamos que revises esta política periódicamente para mantenerte informado sobre cómo protegemos tu privacidad."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "404 - Página no encontrada",
+    "description": "La página que buscas no existe o ha sido movida.",
+    "backHome": "Volver al inicio"
+  }
+}

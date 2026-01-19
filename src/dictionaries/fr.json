@@ -1,0 +1,119 @@
+{
+  "about": {
+    "title": "Comment ça marche : Sécurisé, Éphémère et Privé",
+    "description": "Notre plateforme est construite sur une philosophie de \"connaissance nulle\". Cela signifie que nous avons conçu le système de manière à ne jamais pouvoir voir, accéder ou lire vos secrets. L'ensemble du processus de chiffrement et de déchiffrement se déroule exclusivement dans votre navigateur.",
+    "creationFlow": {
+      "title": "Le flux de création de secret",
+      "description": "Lorsque vous créez un secret, vos données ne quittent jamais votre navigateur sans être chiffrées.",
+      "steps": {
+        "inBrowserEncryption": {
+          "title": "Chiffrement dans le navigateur",
+          "description": "Vous tapez votre message secret dans notre interface web. Avant que quoi que ce soit ne soit envoyé à nos serveurs, l'application s'exécutant dans votre navigateur génère une nouvelle clé de chiffrement aléatoire, cryptographiquement forte."
+        },
+        "clientSideEncryption": {
+          "title": "Chiffrement côté client",
+          "description": "Votre secret est immédiatement chiffré à l'aide de cette clé et de la norme de chiffrement AES-256-GCM."
+        },
+        "secureStorage": {
+          "title": "Stockage sécurisé",
+          "description": "Seul le message chiffré est envoyé à nos serveurs pour stockage. Nous n'avons aucun moyen de le déchiffrer car nous ne recevons jamais la clé."
+        },
+        "uniqueURL": {
+          "title": "L'URL unique",
+          "description": "Une URL unique et partageable est générée pour vous. La clé de déchiffrement est attachée à cette URL en tant que \"fragment d'URL\" (la partie après le #). Les fragments d'URL sont une partie spéciale d'une URL qui n'est traitée que par le navigateur et n'est jamais transmise au serveur."
+        }
+      }
+    },
+    "retrievalFlow": {
+      "title": "Le flux de récupération de secret",
+      "description": "L'ouverture d'un secret est tout aussi sécurisée que sa création.",
+      "steps": {
+        "burnAfterReading": {
+          "title": "Brûler après lecture",
+          "description": "Par défaut, chaque secret est configuré pour \"brûler après lecture\". Lorsque l'URL unique est visitée pour la première fois, notre serveur livre le message chiffré au navigateur, puis le supprime immédiatement et définitivement. Si vous avez besoin que le secret soit accessible plus d'une fois, vous pouvez désactiver cette fonctionnalité lors de la création."
+        },
+        "inBrowserDecryption": {
+          "title": "Déchiffrement dans le navigateur",
+          "description": "Le code de l'application s'exécutant dans le navigateur lit la clé de déchiffrement à partir du fragment d'URL."
+        },
+        "revealingSecret": {
+          "title": "Révélation du secret",
+          "description": "La clé est utilisée pour déchiffrer le message, révélant le secret original au destinataire. Tout ce processus se déroule localement, et le secret en clair n'existe que sur la machine du destinataire."
+        }
+      }
+    },
+    "enhancedSecurity": {
+      "title": "Fonctionnalités de sécurité améliorées",
+      "description": "Pour une couche de protection supplémentaire, vous pouvez utiliser ces fonctionnalités optionnelles.",
+      "features": {
+        "optionalPassphrase": {
+          "title": "Phrase de passe optionnelle",
+          "description": "Vous pouvez choisir de protéger votre secret avec une phrase de passe.",
+          "points": [
+            "Cette phrase de passe est utilisée comme une entrée supplémentaire à l'algorithme de chiffrement.",
+            "Elle n'est jamais stockée nulle part. Nous ne la sauvegardons pas, et elle ne fait pas partie de l'URL.",
+            "Vous êtes responsable de partager cette phrase de passe avec votre destinataire via un canal sécurisé séparé. Sans elle, le secret ne peut pas être déchiffré."
+          ]
+        },
+        "automaticExpiration": {
+          "title": "Expiration automatique",
+          "description": "Aucun secret ne devrait vivre éternellement.",
+          "points": [
+            "Vous pouvez définir une date d'expiration lors de la création d'un secret, allant de quelques minutes à plusieurs jours.",
+            "Si un secret n'est pas consulté avant sa date d'expiration, il sera automatiquement et définitivement supprimé de nos serveurs."
+          ]
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "effectiveDate": "Date d'entrée en vigueur : 17 janvier 2026",
+    "intro": "Notre engagement envers votre vie privée est au cœur de tout ce que nous faisons. Nous avons conçu ce service dès le départ avec une architecture de \"connaissance nulle\" pour garantir que vos données restent les vôtres. Notre métier est de protéger votre vie privée, pas de profiter de vos données.",
+    "summary": "Cette politique est simple car notre approche de vos données est simple : nous n'en collectons aucune.",
+    "sections": [
+      {
+        "title": "1. Aucune collecte de données personnelles",
+        "content": "Nous n'exigeons pas que vous créiez un compte, et nous ne collectons, ne stockons, n'enregistrons ni ne traitons aucune information personnelle. Cela inclut, sans s'y limiter :",
+        "list": [
+          "Votre nom",
+          "Votre adresse e-mail",
+          "Votre adresse IP",
+          "Vos informations de localisation",
+          "Les informations de votre navigateur ou de votre appareil"
+        ]
+      },
+      {
+        "title": "2. Les secrets que vous créez",
+        "content": "Le contenu des secrets que vous créez est chiffré de bout en bout.",
+        "list": [
+          "Le chiffrement se produit dans votre navigateur. Nous ne voyons jamais le contenu non chiffré de votre secret.",
+          "Nous ne stockons que les données chiffrées. Ces données sont inintelligibles sans la clé de déchiffrement unique.",
+          "La clé de déchiffrement n'est disponible que dans le fragment d'URL (#), qui n'est jamais envoyé à nos serveurs.",
+          "Les données chiffrées sont définitivement supprimées de nos serveurs immédiatement après leur consultation ou lorsque leur date d'expiration prédéfinie est atteinte."
+        ]
+      },
+      {
+        "title": "3. Pas de journaux",
+        "content": "Nous ne conservons aucun journal d'accès ou de métadonnées qui pourrait être lié à vous ou aux secrets que vous créez et consultez. Nous n'avons aucune trace de qui a créé un secret, qui l'a consulté ou quand il a été consulté."
+      },
+      {
+        "title": "4. Pas de cookies ou de traqueurs",
+        "content": "Ce site web n'utilise aucun cookie de suivi, cookie publicitaire ou service d'analyse tiers (comme Google Analytics). Nous pensons que votre activité est votre affaire, pas la nôtre. Nous pouvons utiliser des cookies fonctionnels essentiels qui sont nécessaires au fonctionnement de base du site, mais ceux-ci ne contiennent aucune information personnelle et не sont pas utilisés à des fins de suivi."
+      },
+      {
+        "title": "5. Pas de partage de données avec des tiers",
+        "content": "Puisque nous ne collectons aucune donnée personnelle, nous n'avons aucune donnée à partager, vendre ou divulguer à des tiers."
+      },
+      {
+        "title": "6. Modifications de cette politique",
+        "content": "Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Toute modification sera publiée sur cette page avec une date d'entrée en vigueur mise à jour. Nous vous encourageons à consulter régulièrement cette politique pour rester informé sur la manière dont nous protégeons votre vie privée."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "404 - Page non trouvée",
+    "description": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  }
+}

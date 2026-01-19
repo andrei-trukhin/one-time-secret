@@ -1,0 +1,80 @@
+{
+  "app": {
+    "title": "Einmalgeheimnis - Teilen Sie Ihre Geheimnisse sicher",
+    "description": "Nach dem Lesen verbrennen"
+  },
+  "common": {
+    "nav": {
+      "home": "Startseite",
+      "privacy": "Datenschutz",
+      "about": "Über uns"
+    },
+    "footer": {
+      "builtBy": "Erstellt von Andrei Trukhin",
+      "buyMeCoffee": "Kauf mir einen Kaffee",
+      "followLinkedIn": "Folgen Sie auf LinkedIn"
+    }
+  },
+  "privacy": {
+    "title": "Datenschutz-Bestimmungen",
+    "description": "Wir legen Wert auf Ihre Privatsphäre. Ihre Geheimnisse werden in Ihrem Browser verschlüsselt und niemals im Klartext auf unseren Servern gespeichert. Einmal gelesen, werden sie für immer gelöscht."
+  },
+  "home": {
+    "title": "Einmaliges Geheimnis",
+    "header": {
+      "title": "Einmaliges Geheimnis",
+      "subtitle": "Teilen Sie Geheimnisse sicher mit einem Link, der sich nach dem Lesen selbst zerstört."
+    },
+    "tabs": {
+      "share": "Geheimnis teilen",
+      "settings": "Einstellungen"
+    },
+    "share": {
+      "secretLabel": "Geheime Nachricht",
+      "secretPlaceholder": "Geben Sie hier Ihr Geheimnis ein...",
+      "secretHelper": "Diese Nachricht wird verschlüsselt.",
+      "passphraseLabel": "Passwort (optional)",
+      "passphrasePlaceholder": "••••••••",
+      "generateButton": "Link generieren",
+      "generating": "Wird generiert...",
+      "modeText": "Text",
+      "modeJson": "JSON",
+      "keyLabel": "Schlüssel",
+      "valueLabel": "Wert",
+      "addLabel": "Paar hinzufügen",
+      "removeLabel": "Entfernen",
+      "copyLabel": "Kopieren",
+      "copiedLabel": "Kopiert",
+      "newSecretButton": "Neues Geheimnis generieren"
+    },
+    "settings": {
+      "expirationLabel": "Ablauf",
+      "burnLabel": "Nach dem Lesen verbrennen",
+      "expirationOptions": {
+        "1m": "1 Minute",
+        "3m": "3 Minuten",
+        "1h": "1 Stunde",
+        "4h": "4 Stunden",
+        "1d": "1 Tag",
+        "7d": "7 Tage"
+      }
+    },
+    "secret": {
+      "title": "Ihr Geheimnis",
+      "notFound": "Geheimnis nicht gefunden",
+      "notFoundDescription": "Dieses Geheimnis wurde möglicherweise bereits gelesen oder hat nie existiert.",
+      "passphraseRequired": "Dieses Geheimnis ist durch ein Passwort geschützt.",
+      "passphrasePlaceholder": "Passwort eingeben",
+      "decryptButton": "Geheimnis entschlüsseln",
+      "copyButton": "In die Zwischenablage kopieren",
+      "copied": "Kopiert!",
+      "invalidPassphrase": "Ungültiges Passwort. Bitte versuchen Sie es erneut.",
+      "burnAfterReadNotice": "Dieses Geheimnis wird nach dem Lesen verbrannt."
+    }
+  },
+  "notFound": {
+    "title": "404 - Seite nicht gefunden",
+    "description": "Die von Ihnen gesuchte Seite existiert nicht oder wurde verschoben.",
+    "backHome": "Zurück zur Startseite"
+  }
+}

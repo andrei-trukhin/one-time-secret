@@ -1,0 +1,119 @@
+{
+  "about": {
+    "title": "Wie es funktioniert: Sicher, vergänglich und privat",
+    "description": "Unsere Plattform basiert auf einer „Zero-Knowledge“-Philosophie. Das bedeutet, dass wir das System so konzipiert haben, dass wir Ihre Geheimnisse niemals sehen, darauf zugreifen oder sie lesen können. Der gesamte Prozess der Ver- und Entschlüsselung findet ausschließlich in Ihrem Browser statt.",
+    "creationFlow": {
+      "title": "Der Prozess der Geheimerstellung",
+      "description": "Wenn Sie ein Geheimnis erstellen, verlassen Ihre Daten niemals unverschlüsselt Ihren Browser.",
+      "steps": {
+        "inBrowserEncryption": {
+          "title": "In-Browser-Verschlüsselung",
+          "description": "Sie geben Ihre geheime Nachricht in unsere Weboberfläche ein. Bevor etwas an unsere Server gesendet wird, generiert die in Ihrem Browser laufende Anwendung einen neuen, kryptografisch starken, zufälligen Verschlüsselungsschlüssel."
+        },
+        "clientSideEncryption": {
+          "title": "Clientseitige Verschlüsselung",
+          "description": "Ihr Geheimnis wird sofort mit diesem Schlüssel und dem Verschlüsselungsstandard AES-256-GCM verschlüsselt."
+        },
+        "secureStorage": {
+          "title": "Sichere Speicherung",
+          "description": "Nur die verschlüsselte Nachricht wird zur Speicherung an unsere Server gesendet. Wir haben keine Möglichkeit, sie zu entschlüsseln, da wir den Schlüssel niemals erhalten."
+        },
+        "uniqueURL": {
+          "title": "Die eindeutige URL",
+          "description": "Für Sie wird eine eindeutige, teilbare URL generiert. Der Entschlüsselungsschlüssel wird dieser URL als „URL-Fragment“ (der Teil nach dem #) angehängt. URL-Fragmente sind ein spezieller Teil einer URL, der nur vom Browser verarbeitet und niemals an den Server übertragen wird."
+        }
+      }
+    },
+    "retrievalFlow": {
+      "title": "Der Prozess des Geheimbabrufs",
+      "description": "Das Öffnen eines Geheimnisses ist genauso sicher wie das Erstellen.",
+      "steps": {
+        "burnAfterReading": {
+          "title": "Nach dem Lesen verbrennen",
+          "description": "Standardmäßig ist jedes Geheimnis auf „Nach dem Lesen verbrennen“ eingestellt. Wenn die eindeutige URL zum ersten Mal aufgerufen wird, liefert unser Server die verschlüsselte Nachricht an den Browser und löscht sie dann sofort und endgültig. Wenn Sie möchten, dass das Geheimnis mehr als einmal zugänglich ist, können Sie diese Funktion bei der Erstellung deaktivieren."
+        },
+        "inBrowserDecryption": {
+          "title": "In-Browser-Entschlüsselung",
+          "description": "Der im Browser laufende Anwendungscode liest den Entschlüsselungsschlüssel aus dem URL-Fragment."
+        },
+        "revealingSecret": {
+          "title": "Das Geheimnis enthüllen",
+          "description": "Der Schlüssel wird verwendet, um die Nachricht zu entschlüsseln und dem Empfänger das ursprüngliche Geheimnis zu offenbaren. Dieser gesamte Prozess findet lokal statt und das Klartext-Geheimnis existiert nur auf dem Computer des Empfängers."
+        }
+      }
+    },
+    "enhancedSecurity": {
+      "title": "Erweiterte Sicherheitsfunktionen",
+      "description": "Für eine zusätzliche Schutzschicht können Sie diese optionalen Funktionen verwenden.",
+      "features": {
+        "optionalPassphrase": {
+          "title": "Optionales Passwort",
+          "description": "Sie können Ihr Geheimnis mit einem Passwort schützen.",
+          "points": [
+            "Dieses Passwort wird als zusätzliche Eingabe für den Verschlüsselungsalgorithmus verwendet.",
+            "Es wird nirgendwo gespeichert. Wir speichern es nicht und es ist nicht Teil der URL.",
+            "Sie sind dafür verantwortlich, dieses Passwort über einen separaten, sicheren Kanal mit Ihrem Empfänger zu teilen. Ohne es kann das Geheimnis nicht entschlüsselt werden."
+          ]
+        },
+        "automaticExpiration": {
+          "title": "Automatischer Ablauf",
+          "description": "Kein Geheimnis sollte ewig leben.",
+          "points": [
+            "Sie können beim Erstellen eines Geheimnisses eine Ablaufzeit festlegen, die von einigen Minuten bis zu mehreren Tagen reicht.",
+            "Wenn ein Geheimnis vor seiner Ablaufzeit nicht angezeigt wird, wird es automatisch und endgültig von unseren Servern gelöscht."
+          ]
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "Datenschutz-Bestimmungen",
+    "effectiveDate": "Gültig ab: 17. Januar 2026",
+    "intro": "Unser Engagement für Ihre Privatsphäre steht im Mittelpunkt von allem, was wir tun. Wir haben diesen Dienst von Grund auf mit einer „Zero-Knowledge“-Architektur entwickelt, um sicherzustellen, dass Ihre Daten Ihre eigenen bleiben. Unser Geschäft ist der Schutz Ihrer Privatsphäre, nicht der Profit aus Ihren Daten.",
+    "summary": "Diese Richtlinie ist einfach, weil unser Umgang mit Ihren Daten einfach ist: Wir sammeln keine.",
+    "sections": [
+      {
+        "title": "1. Keine Erhebung personenbezogener Daten",
+        "content": "Wir verlangen von Ihnen nicht, ein Konto zu erstellen, und wir erheben, speichern, protokollieren oder verarbeiten keine personenbezogenen Daten. Dies schließt unter anderem Folgendes ein, ist aber nicht darauf beschränkt:",
+        "list": [
+          "Ihr Name",
+          "Ihre E-Mail-Adresse",
+          "Ihre IP-Adresse",
+          "Ihre Standortinformationen",
+          "Ihre Browser- oder Geräteinformationen"
+        ]
+      },
+      {
+        "title": "2. Die von Ihnen erstellten Geheimnisse",
+        "content": "Der Inhalt der von Ihnen erstellten Geheimnisse ist Ende-zu-Ende-verschlüsselt.",
+        "list": [
+          "Die Verschlüsselung findet in Ihrem Browser statt. Wir sehen niemals den unverschlüsselten Inhalt Ihres Geheimnisses.",
+          "Wir speichern nur die verschlüsselten Daten. Diese Daten sind ohne den eindeutigen Entschlüsselungsschlüssel unverständlich.",
+          "Der Entschlüsselungsschlüssel ist nur im URL-Fragment (#) verfügbar, das niemals an unsere Server gesendet wird.",
+          "Die verschlüsselten Daten werden sofort nach dem Anzeigen oder nach Erreichen der voreingestellten Ablaufzeit dauerhaft von unseren Servern gelöscht."
+        ]
+      },
+      {
+        "title": "3. Keine Protokolle",
+        "content": "Wir führen keine Zugriffsprotokolle oder Metadatenprotokolle, die mit Ihnen oder den von Ihnen erstellten und angezeigten Geheimnissen in Verbindung gebracht werden könnten. Wir haben keine Aufzeichnungen darüber, wer ein Geheimnis erstellt, wer es angesehen hat oder wann darauf zugegriffen wurde."
+      },
+      {
+        "title": "4. Keine Cookies oder Tracker",
+        "content": "Diese Website verwendet keine Tracking-Cookies, Werbe-Cookies oder Analyse-Dienste von Drittanbietern (wie Google Analytics). Wir glauben, dass Ihre Aktivität Ihr Geschäft ist, nicht unseres. Wir können wesentliche, funktionale Cookies verwenden, die für den grundlegenden Betrieb der Website erforderlich sind, diese enthalten jedoch keine personenbezogenen Daten und werden nicht zu Tracking-Zwecken verwendet."
+      },
+      {
+        "title": "5. Keine Datenweitergabe an Dritte",
+        "content": "Da wir keine personenbezogenen Daten erheben, haben wir keine Daten, die wir an Dritte weitergeben, verkaufen oder offenlegen könnten."
+      },
+      {
+        "title": "6. Änderungen dieser Richtlinie",
+        "content": "Wir können diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Alle Änderungen werden auf dieser Seite mit einem aktualisierten Gültigkeitsdatum veröffentlicht. Wir empfehlen Ihnen, diese Richtlinie regelmäßig zu überprüfen, um darüber informiert zu bleiben, wie wir Ihre Privatsphäre schützen."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "404 - Seite nicht gefunden",
+    "description": "Die von Ihnen gesuchte Seite existiert nicht oder wurde verschoben.",
+    "backHome": "Zurück zur Startseite"
+  }
+}

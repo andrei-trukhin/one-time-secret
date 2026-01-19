@@ -1,0 +1,80 @@
+{
+  "app": {
+    "title": "Secreto de una sola vez - comparte tus secretos de forma segura",
+    "description": "quemar después de leer"
+  },
+  "common": {
+    "nav": {
+      "home": "Inicio",
+      "privacy": "Privacidad",
+      "about": "Acerca de"
+    },
+    "footer": {
+      "builtBy": "Creado por Andrei Trukhin",
+      "buyMeCoffee": "Invítame a un café",
+      "followLinkedIn": "Seguir en LinkedIn"
+    }
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "description": "Valoramos tu privacidad. Tus secretos se cifran en tu navegador y nunca se almacenan en texto plano en nuestros servidores. Una vez leídos, se eliminan para siempre."
+  },
+  "home": {
+    "title": "Secreto de una sola vez",
+    "header": {
+      "title": "Secreto de una sola vez",
+      "subtitle": "Comparte secretos de forma segura con un enlace que se autodestruye después de ser leído."
+    },
+    "tabs": {
+      "share": "Compartir Secreto",
+      "settings": "Configuración"
+    },
+    "share": {
+      "secretLabel": "Mensaje Secreto",
+      "secretPlaceholder": "Ingresa tu secreto aquí...",
+      "secretHelper": "Este mensaje será cifrado.",
+      "passphraseLabel": "Frase de contraseña (opcional)",
+      "passphrasePlaceholder": "••••••••",
+      "generateButton": "Generar Enlace",
+      "generating": "Generando...",
+      "modeText": "Texto",
+      "modeJson": "JSON",
+      "keyLabel": "Clave",
+      "valueLabel": "Valor",
+      "addLabel": "Añadir par",
+      "removeLabel": "Eliminar",
+      "copyLabel": "Copiar",
+      "copiedLabel": "Copiado",
+      "newSecretButton": "Generar Nuevo Secreto"
+    },
+    "settings": {
+      "expirationLabel": "Expiración",
+      "burnLabel": "Quemar después de leer",
+      "expirationOptions": {
+        "1m": "1 minuto",
+        "3m": "3 minutos",
+        "1h": "1 hora",
+        "4h": "4 horas",
+        "1d": "1 día",
+        "7d": "7 días"
+      }
+    },
+    "secret": {
+      "title": "Tu Secreto",
+      "notFound": "Secreto no encontrado",
+      "notFoundDescription": "Es posible que este secreto ya haya sido leído o que nunca haya existido.",
+      "passphraseRequired": "Este secreto está protegido por una frase de contraseña.",
+      "passphrasePlaceholder": "Ingresa la frase de contraseña",
+      "decryptButton": "Descifrar Secreto",
+      "copyButton": "Copiar al portapapeles",
+      "copied": "¡Copiado!",
+      "invalidPassphrase": "Frase de contraseña no válida. Por favor, inténtalo de nuevo.",
+      "burnAfterReadNotice": "Este secreto se quemará después de leerlo."
+    }
+  },
+  "notFound": {
+    "title": "404 - Página no encontrada",
+    "description": "La página que buscas no existe o ha sido movida.",
+    "backHome": "Volver al inicio"
+  }
+}
