@@ -50,7 +50,6 @@ export default function SecretDisplay() {
       }
       const secretResponse: SecretResponse = await data.json();
       setType(secretResponse.type);
-      console.log('Fetched secret:', secretResponse);
       return secretResponse;
     } catch (err) {
       console.error(err);
@@ -63,11 +62,9 @@ export default function SecretDisplay() {
   const decryptSecret = useCallback(async (providedPassphrase?: string) => {
     if (secretResponse) {
       try {
-        console.log('Decrypting secret...', key, providedPassphrase, uniqueKey);
-        const decrypted = await decrypt(secretResponse.encryptedSecret, key, providedPassphrase, uniqueKey);
+        const decrypted = await decrypt(secretResponse.encryptedSecret, key, providedPassphrase);
         setSecret(decrypted);
         setIsLocked(false);
-        console.log('Decrypted secret:', decrypted);
       } catch (err) {
         console.info('Failed to decrypt secret:', (err as Error).message || 'Unknown error');
         setIsLocked(true);
@@ -80,7 +77,6 @@ export default function SecretDisplay() {
 
   useEffect(() => {
     fetchSecret().then((data) => {
-      console.log('Fetched secret data:', data);
       setSecretResponse(data);
     });
   }, [fetchSecret]);
