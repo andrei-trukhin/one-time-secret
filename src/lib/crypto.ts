@@ -9,13 +9,6 @@ const SALT_LENGTH = 16;
 const KEY_LENGTH = 32;
 const ITERATIONS = 100000;
 
-const ARGON2_PARAMS = {
-  parallelism: 1,
-  tagLength: 32,
-  memory: 65536,
-  passes: 3,
-};
-
 interface EncryptedData {
   encryptedMessage: string;
   key: string;
@@ -28,22 +21,6 @@ interface EncryptedData {
  */
 export function generateRandomString(length: number = 16): string {
   return crypto.randomBytes(length).toString('hex');
-}
-
-/**
- * Generates a secure hash of a string using Argon2.
- * @param text The text to hash.
- * @param nonce Optional nonce. If not provided, a random one will be generated.
- * @returns The argon2-encoded hash in format nonce:hash.
- */
-function hash(text: string, nonce?: Buffer): string {
-  const finalNonce = nonce || crypto.randomBytes(16);
-  const derivedKey = crypto.argon2Sync('argon2id', {
-    message: text,
-    nonce: finalNonce,
-    ...ARGON2_PARAMS,
-  });
-  return `${finalNonce.toString('hex')}:${derivedKey.toString('hex')}`;
 }
 
 /**
