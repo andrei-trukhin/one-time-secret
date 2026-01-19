@@ -11,6 +11,7 @@ import {JsonObjectSecret} from "@/components/JsonObjectSecret";
 import {PlainTextSecret} from "@/components/PlainTextSecret";
 import {ErrorDisplay} from "@/components/ErrorDisplay";
 import {SecretNotFound} from "@/components/SecretNotFound";
+import {LoadingDisplay} from "@/components/LoadingDisplay";
 
 interface SecretResponse {
   type: 'plain-text' | 'json-object';
@@ -103,8 +104,8 @@ export default function SecretDisplay() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center w-full max-w-md py-2 px-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-900 dark:border-zinc-50"></div>
+      <div className="flex flex-col items-center justify-center w-full grow min-h-100">
+        <LoadingDisplay />
       </div>
     );
   }
