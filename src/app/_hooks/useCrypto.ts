@@ -1,13 +1,17 @@
 import { useCallback } from 'react';
-import { encrypt, decrypt } from '@/lib/crypto';
+import { encrypt, decrypt, generateRandomString } from '@/lib/crypto';
 
 export const useCrypto = () => {
   const encryptMessage = useCallback(async (text: string, passphrase?: string) => {
     return await encrypt(text, passphrase);
   }, []);
 
-  const decryptMessage = useCallback(async (encryptedData: string, keyHex: string, passphrase?: string, hash?: string) => {
-    return await decrypt(encryptedData, keyHex, passphrase, hash);
+  const decryptMessage = useCallback(async (encryptedData: string, keyHex: string, passphrase?: string) => {
+    return await decrypt(encryptedData, keyHex, passphrase);
+  }, []);
+
+  const generateRandomKey = useCallback((length?: number) => {
+    return generateRandomString(length);
   }, []);
 
   const generateUriPart = useCallback((uniqueKey: string, encryptedData: {encryptedMessage: string, key: string}) => {
@@ -22,6 +26,7 @@ export const useCrypto = () => {
   return {
     encrypt: encryptMessage,
     decrypt: decryptMessage,
+    generateRandomKey,
     generateUriPart,
     parseUriPart,
   };

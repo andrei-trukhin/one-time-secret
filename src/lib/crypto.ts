@@ -19,7 +19,15 @@ const ARGON2_PARAMS = {
 interface EncryptedData {
   encryptedMessage: string;
   key: string;
-  hashedMessage: string;
+}
+
+/**
+ * Generates a random string for use as a unique key.
+ * @param length The length of the random string in bytes.
+ * @returns A hex-encoded random string.
+ */
+export function generateRandomString(length: number = 16): string {
+  return crypto.randomBytes(length).toString('hex');
 }
 
 /**
@@ -42,7 +50,7 @@ function hash(text: string, nonce?: Buffer): string {
  * Encrypts a string using AES-256-GCM.
  * @param text The text to encrypt.
  * @param passphrase Optional passphrase for additional security.
- * @returns An object containing the hex-encoded encrypted message, the hex-encoded key, and the hash of the encrypted message.
+ * @returns An object containing the hex-encoded encrypted message and the hex-encoded key.
  */
 export async function encrypt(text: string, passphrase?: string): Promise<EncryptedData> {
   const iv = crypto.randomBytes(IV_LENGTH);
@@ -68,7 +76,6 @@ export async function encrypt(text: string, passphrase?: string): Promise<Encryp
   return {
     encryptedMessage,
     key: masterKey.toString('hex'),
-    hashedMessage: hash(encryptedMessage),
   };
 }
 
@@ -77,17 +84,9 @@ export async function encrypt(text: string, passphrase?: string): Promise<Encryp
  * @param encryptedData The hex-encoded encrypted message (iv:salt:authTag:encryptedMessage).
  * @param keyHex The hex-encoded key used for encryption.
  * @param passphrase Optional passphrase if it was used during encryption.
- * @param hashedMessage Optional hash of the encrypted message to verify integrity.
  * @returns The decrypted string.
  */
-export async function decrypt(encryptedData: string, keyHex: string, passphrase?: string, hashedMessage?: string): Promise<string> {
-  if (hashedMessage) {
-    const [nonceHex] = hashedMessage.split(':');
-    if (!nonceHex || hash(encryptedData, Buffer.from(nonceHex, 'hex')) !== hashedMessage) {
-      throw new Error('Hashed message mismatch');
-    }
-  }
-
+export async function decrypt(encryptedData: string, keyHex: string, passphrase?: string): Promise<string> {
   const [ivHex, saltHex, authTagHex, encrypted] = encryptedData.split(':');
   
   if (!ivHex || !saltHex || !authTagHex || !encrypted) {

@@ -1,49 +1,35 @@
-import {decrypt, encrypt} from '../crypto';
+import {decrypt, encrypt, generateRandomString} from '../crypto';
 
 describe('crypto lib', () => {
   const secretText = 'Hello, this is a secret message!';
   const passphrase = 'my-secure-passphrase';
 
   it('should encrypt and decrypt a message without a passphrase', async () => {
-    const { encryptedMessage, key, hashedMessage } = await encrypt(secretText);
+    const { encryptedMessage, key } = await encrypt(secretText);
     expect(encryptedMessage).toBeDefined();
     expect(key).toBeDefined();
-    expect(hashedMessage).toBeDefined();
     expect(encryptedMessage).not.toBe(secretText);
 
-    const decrypted = await decrypt(encryptedMessage, key, undefined, hashedMessage);
+    const decrypted = await decrypt(encryptedMessage, key);
     expect(decrypted).toBe(secretText);
   });
 
   it('should encrypt and decrypt a message with a passphrase', async () => {
-    const { encryptedMessage, key, hashedMessage } = await encrypt(secretText, passphrase);
+    const { encryptedMessage, key } = await encrypt(secretText, passphrase);
     expect(encryptedMessage).toBeDefined();
     expect(key).toBeDefined();
-    expect(hashedMessage).toBeDefined();
 
-    const decrypted = await decrypt(encryptedMessage, key, passphrase, hashedMessage);
+    const decrypted = await decrypt(encryptedMessage, key, passphrase);
     expect(decrypted).toBe(secretText);
   });
 
-  it('should fail to decrypt if hash does not match', async () => {
-    const { encryptedMessage, key } = await encrypt(secretText);
-    const wrongHash = 'deadbeefdeadbeefdeadbeefdeadbeef:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-
-    await expect(decrypt(encryptedMessage, key, undefined, wrongHash)).rejects.toThrow('Hashed message mismatch');
-  });
-
-  it('should fail to decrypt if hashed message format is invalid', async () => {
-    const { encryptedMessage, key } = await encrypt(secretText);
-    const invalidHash = 'not-a-valid-hash';
-
-    await expect(decrypt(encryptedMessage, key, undefined, invalidHash)).rejects.toThrow();
-  });
-
-  it('should produce different hashes for the same text (using different salts)', async () => {
-    const res1 = await encrypt(secretText);
-    const res2 = await encrypt(secretText);
-    
-    expect(res1.hashedMessage).not.toBe(res2.hashedMessage);
+  it('should generate a random string', () => {
+    const str1 = generateRandomString();
+    const str2 = generateRandomString();
+    expect(str1).toBeDefined();
+    expect(str2).toBeDefined();
+    expect(str1.length).toBe(32); // 16 bytes * 2 hex chars
+    expect(str1).not.toBe(str2);
   });
 
   it('should fail to decrypt with wrong key', async () => {

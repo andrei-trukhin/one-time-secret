@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 
 export const OneTimeSecretInput: React.FC = () => {
   const { t } = useTranslation();
-  const { encrypt, generateUriPart } = useCrypto();
+  const { encrypt, generateUriPart, generateRandomKey } = useCrypto();
   const { calculateExpirationDate } = useExpiration();
   const [settings, setSettings] = useState<SecretSettings>({
     burnAfterReading: true,
@@ -36,16 +36,17 @@ export const OneTimeSecretInput: React.FC = () => {
       const encryptedData = await encrypt(secretString, passphrase);
 
       const expirationDate = calculateExpirationDate(settings.expiration);
+      const uniqueKey = generateRandomKey();
 
       await apiService.post('/api/v1/secret', {
-        key: encryptedData.hashedMessage,
+        key: uniqueKey,
         type: typeof secret === 'string' ? 'plain-text' : 'json-object',
         encryptedSecret: encryptedData.encryptedMessage,
         expirationDate: expirationDate.toISOString(),
         burnAfterRead: settings.burnAfterReading,
       });
 
-      const uriPart = generateUriPart(encryptedData.hashedMessage, encryptedData);
+      const uriPart = generateUriPart(uniqueKey, encryptedData);
       const fullUrl = `${globalThis.location.origin}/secret/${uriPart}`;
       setGeneratedUrl(fullUrl);
     } catch (err) {
