@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+import * as crypto from 'node:crypto';
 import { promisify } from 'node:util';
 
 const pbkdf2 = promisify(crypto.pbkdf2);
@@ -9,6 +9,13 @@ const SALT_LENGTH = 16;
 const KEY_LENGTH = 32;
 const ITERATIONS = 100000;
 
+const ARGON2_PARAMS = {
+  parallelism: 1,
+  tagLength: 32,
+  memory: 65536,
+  passes: 3,
+};
+
 interface EncryptedData {
   encryptedMessage: string;
   key: string;
@@ -16,12 +23,19 @@ interface EncryptedData {
 }
 
 /**
- * Generates a SHA-256 hash of a string.
+ * Generates a secure hash of a string using Argon2.
  * @param text The text to hash.
- * @returns The hex-encoded hash.
+ * @param nonce Optional nonce. If not provided, a random one will be generated.
+ * @returns The argon2-encoded hash in format nonce:hash.
  */
-function hash(text: string): string {
-  return crypto.createHash('sha256').update(text).digest('hex');
+function hash(text: string, nonce?: Buffer): string {
+  const finalNonce = nonce || crypto.randomBytes(16);
+  const derivedKey = crypto.argon2Sync('argon2id', {
+    message: text,
+    nonce: finalNonce,
+    ...ARGON2_PARAMS,
+  });
+  return `${finalNonce.toString('hex')}:${derivedKey.toString('hex')}`;
 }
 
 /**
@@ -67,8 +81,11 @@ export async function encrypt(text: string, passphrase?: string): Promise<Encryp
  * @returns The decrypted string.
  */
 export async function decrypt(encryptedData: string, keyHex: string, passphrase?: string, hashedMessage?: string): Promise<string> {
-  if (hashedMessage && hash(encryptedData) !== hashedMessage) {
-    throw new Error('Hashed message mismatch');
+  if (hashedMessage) {
+    const [nonceHex] = hashedMessage.split(':');
+    if (!nonceHex || hash(encryptedData, Buffer.from(nonceHex, 'hex')) !== hashedMessage) {
+      throw new Error('Hashed message mismatch');
+    }
   }
 
   const [ivHex, saltHex, authTagHex, encrypted] = encryptedData.split(':');

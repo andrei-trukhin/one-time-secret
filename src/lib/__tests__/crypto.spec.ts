@@ -27,9 +27,23 @@ describe('crypto lib', () => {
 
   it('should fail to decrypt if hash does not match', async () => {
     const { encryptedMessage, key } = await encrypt(secretText);
-    const wrongHash = 'wrong-hash';
+    const wrongHash = 'deadbeefdeadbeefdeadbeefdeadbeef:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
     await expect(decrypt(encryptedMessage, key, undefined, wrongHash)).rejects.toThrow('Hashed message mismatch');
+  });
+
+  it('should fail to decrypt if hashed message format is invalid', async () => {
+    const { encryptedMessage, key } = await encrypt(secretText);
+    const invalidHash = 'not-a-valid-hash';
+
+    await expect(decrypt(encryptedMessage, key, undefined, invalidHash)).rejects.toThrow();
+  });
+
+  it('should produce different hashes for the same text (using different salts)', async () => {
+    const res1 = await encrypt(secretText);
+    const res2 = await encrypt(secretText);
+    
+    expect(res1.hashedMessage).not.toBe(res2.hashedMessage);
   });
 
   it('should fail to decrypt with wrong key', async () => {
