@@ -35,6 +35,11 @@ export function Footer() {
                         </a>
                     </div>
                 </div>
+                <div className="text-sm text-zinc-600 dark:text-zinc-400">
+                    <span>
+                            v{process.env.NEXT_PUBLIC_APP_VERSION || "-dev"}
+                        </span>
+                </div>
             </div>
         </footer>
     );
