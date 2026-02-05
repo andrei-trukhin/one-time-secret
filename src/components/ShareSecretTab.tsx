@@ -11,9 +11,10 @@ import { useTranslation } from "react-i18next";
 interface ShareSecretTabProps {
   data: SecretData;
   onChange: (data: SecretData) => void;
+  passphraseRequired?: boolean;
 }
 
-export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }) => {
+export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange, passphraseRequired }) => {
   const { t } = useTranslation();
   const [mode, setMode] = useState<"text" | "json">("text");
 
@@ -52,7 +53,7 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }
       ) : (
         <div className="flex flex-col gap-1.5 w-full items-start">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            {t('home.share.secretLabel')}
+            {t('home.share.secretLabel')} <span className="text-red-500">*</span>
           </label>
           <JsonEditor
             onChange={handleSecretChange}
@@ -72,6 +73,7 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange }
         placeholder={t('home.share.passphrasePlaceholder')}
         type="password"
         value={data.passphrase || ""}
+        required={passphraseRequired}
         onChange={(e) => handlePassphraseChange(e.target.value)}
       />
     </div>

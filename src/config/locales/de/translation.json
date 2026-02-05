@@ -33,7 +33,7 @@
       "secretLabel": "Geheime Nachricht",
       "secretPlaceholder": "Geben Sie hier Ihr Geheimnis ein...",
       "secretHelper": "Diese Nachricht wird verschlüsselt.",
-      "passphraseLabel": "Passwort (optional)",
+      "passphraseLabel": "Passwort",
       "passphrasePlaceholder": "••••••••",
       "generateButton": "Link generieren",
       "generating": "Wird generiert...",
@@ -50,6 +50,9 @@
     "settings": {
       "expirationLabel": "Ablauf",
       "burnLabel": "Nach dem Lesen verbrennen",
+      "notBurn": {
+        "recommendation": "Es wird empfohlen, eine Passphrase einzugeben, wenn das Geheimnis nicht so eingestellt ist, dass es nach dem Lesen verbrannt wird"
+      },
       "expirationOptions": {
         "1m": "1 Minute",
         "3m": "3 Minuten",

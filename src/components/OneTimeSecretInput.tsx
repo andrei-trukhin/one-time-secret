@@ -27,6 +27,13 @@ export const OneTimeSecretInput: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isButtonDisabled = () => {
+    return isLoading ||
+        (typeof secretData.secret === 'string' && !secretData.secret.trim()) ||
+        (typeof secretData.secret !== 'string' && Object.keys(secretData.secret).length === 0) ||
+        (!settings.burnAfterReading && !secretData.passphrase?.trim());
+  };
+
   const handleGenerate = async () => {
     const { secret, passphrase } = secretData;
     setIsLoading(true);
@@ -72,6 +79,7 @@ export const OneTimeSecretInput: React.FC = () => {
         <ShareSecretTab
           data={secretData}
           onChange={setSecretData}
+          passphraseRequired={!settings.burnAfterReading}
         />
       ),
     },
@@ -95,7 +103,7 @@ export const OneTimeSecretInput: React.FC = () => {
           <div className="flex flex-col gap-3">
             <button
               onClick={handleGenerate}
-              disabled={isLoading || (typeof secretData.secret === 'string' && !secretData.secret.trim()) || (typeof secretData.secret !== 'string' && Object.keys(secretData.secret).length === 0)}
+              disabled={isLoading || (isButtonDisabled())}
               className="w-full h-12 bg-black dark:bg-white text-white dark:text-black rounded-md font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base active:scale-[0.98]"
             >
               {isLoading ? t('home.share.generating') : t('home.share.generateButton')}

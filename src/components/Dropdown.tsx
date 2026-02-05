@@ -10,7 +10,7 @@ interface DropdownProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 export const Dropdown = React.forwardRef<HTMLSelectElement, DropdownProps>(
-  ({ label, error, helperText, options, className = '', id: providedId, ...props }, ref) => {
+  ({ label, error, helperText, options, className = '', id: providedId, required, ...props }, ref) => {
     const generatedId = useId();
     const id = providedId || generatedId;
 
@@ -34,7 +34,7 @@ export const Dropdown = React.forwardRef<HTMLSelectElement, DropdownProps>(
             htmlFor={id}
             className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
           >
-            {label}
+            {label}  {required && (<span className="text-red-500">*</span>)}
           </label>
         )}
         <select

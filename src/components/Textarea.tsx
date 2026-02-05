@@ -9,7 +9,7 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ label, error, helperText, className = '', id: providedId, ...props }, ref) => {
+  ({ label, error, helperText, className = '', id: providedId, required, ...props }, ref) => {
     const generatedId = useId();
     const id = providedId || generatedId;
 
@@ -33,7 +33,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             htmlFor={id}
             className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
           >
-            {label}
+            {label} {required && (<span className="text-red-500">*</span>)}
           </label>
         )}
         <textarea

@@ -33,7 +33,7 @@
       "secretLabel": "Message secret",
       "secretPlaceholder": "Entrez votre secret ici...",
       "secretHelper": "Ce message sera chiffré.",
-      "passphraseLabel": "Phrase de passe (facultatif)",
+      "passphraseLabel": "Phrase de passe",
       "passphrasePlaceholder": "••••••••",
       "generateButton": "Générer le lien",
       "generating": "Génération en cours...",
@@ -50,6 +50,9 @@
     "settings": {
       "expirationLabel": "Expiration",
       "burnLabel": "Brûler après lecture",
+      "notBurn": {
+        "recommendation": "Il est recommandé de saisir une phrase secrète si le secret n'est pas configuré pour être brûlé après lecture"
+      },
       "expirationOptions": {
         "1m": "1 minute",
         "3m": "3 minutes",

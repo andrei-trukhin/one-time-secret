@@ -33,7 +33,7 @@
       "secretLabel": "Секретное сообщение",
       "secretPlaceholder": "Введите ваш секрет здесь...",
       "secretHelper": "Это сообщение будет зашифровано.",
-      "passphraseLabel": "Парольная фраза (необязательно)",
+      "passphraseLabel": "Парольная фраза",
       "passphrasePlaceholder": "••••••••",
       "generateButton": "Создать ссылку",
       "generating": "Создание...",
@@ -50,6 +50,9 @@
     "settings": {
       "expirationLabel": "Срок действия",
       "burnLabel": "Удалить после прочтения",
+      "notBurn": {
+        "recommendation": "Рекомендуется ввести кодовую фразу, если секрет не настроен на сжигание после прочтения."
+      },
       "expirationOptions": {
         "1m": "1 минута",
         "3m": "3 минуты",

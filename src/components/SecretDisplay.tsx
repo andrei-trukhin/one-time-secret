@@ -73,7 +73,7 @@ export default function SecretDisplay() {
         }
       }
     }
-  }, [secretResponse, key, uniqueKey, decrypt, t]);
+  }, [secretResponse, key, decrypt, t]);
 
   useEffect(() => {
     fetchSecret().then((data) => {
