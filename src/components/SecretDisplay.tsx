@@ -4,14 +4,14 @@ import {useCallback, useEffect, useState} from "react";
 import {useCrypto} from "@/app/_hooks/useCrypto";
 import {apiService} from "@/lib/http.service";
 import {useParams} from "next/navigation";
-import {Check, Copy, Flame} from "lucide-react";
-import {Input} from "@/components/Input";
+import {Flame} from "lucide-react";
 import {useTranslation} from "react-i18next";
 import {JsonObjectSecret} from "@/components/JsonObjectSecret";
 import {PlainTextSecret} from "@/components/PlainTextSecret";
 import {ErrorDisplay} from "@/components/ErrorDisplay";
 import {SecretNotFound} from "@/components/SecretNotFound";
 import {LoadingDisplay} from "@/components/LoadingDisplay";
+import {Button, Card, CardContent, cn, colorTokens, CopyButton, gapTokens, Header, Input, Text} from "@/components/atoms";
 
 interface SecretResponse {
   type: 'plain-text' | 'json-object';
@@ -24,7 +24,7 @@ export default function SecretDisplay() {
   const params = useParams();
   const uri = params.uri as string;
   const { parseUriPart, decrypt } = useCrypto();
-  
+
   const [secret, setSecret] = useState<string | null>(null);
   const [secretResponse, setSecretResponse] = useState<SecretResponse | undefined>(undefined);
   const [type, setType] = useState<'plain-text' | 'json-object' | null>(null);
@@ -32,7 +32,6 @@ export default function SecretDisplay() {
   const [isLocked, setIsLocked] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isCopied, setIsCopied] = useState(false);
 
   const { uniqueKey, key } = parseUriPart(decodeURIComponent(uri));
 
@@ -90,14 +89,6 @@ export default function SecretDisplay() {
     decryptSecret(passphrase);
   };
 
-  const handleCopy = () => {
-    if (secret) {
-      navigator.clipboard.writeText(secret);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    }
-  };
-
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center w-full grow min-h-100">
@@ -123,67 +114,61 @@ export default function SecretDisplay() {
 
   if (isLocked) {
     return (
-      <div className="flex flex-col gap-4 w-full max-w-lg mx-auto px-4 sm:px-0">
-        <div className="space-y-1">
-          <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+      <div className={cn("flex flex-col w-full", gapTokens.lg)}>
+        <div className={cn("flex flex-col", gapTokens.xs)}>
+          <Header size={2}>{t('home.secret.title')}</Header>
           {secretResponse?.burnAfterRead && (
-            <div className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
+            <div className={cn("flex items-center gap-1.5", colorTokens.danger.text)}>
               <Flame className="w-4 h-4" />
-              <span className="text-sm font-medium">{t('home.secret.burnAfterReadNotice')}</span>
+              <Text size={"small"}>{t('home.secret.burnAfterReadNotice')}</Text>
             </div>
           )}
-          <p className="text-zinc-500 text-sm">{t('home.secret.passphraseRequired')}</p>
+          <Text size={"small"} className={cn(colorTokens.neutral.textMuted)}>
+            {t('home.secret.passphraseRequired')}
+          </Text>
         </div>
-        <form onSubmit={handleDecrypt} className="flex flex-col gap-4">
-          <Input
-            type="password"
-            value={passphrase}
-            onChange={(e) => setPassphrase(e.target.value)}
-            placeholder={t('home.secret.passphrasePlaceholder')}
-            error={error || undefined}
-            autoFocus
-          />
-          <button
-            type="submit"
-            className="w-full bg-black dark:bg-zinc-50 text-white dark:text-black h-12 rounded-md font-bold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors active:scale-[0.98]"
-          >
+        <form onSubmit={handleDecrypt} className={cn("flex flex-col", gapTokens.md)}>
+          <Card className={"w-full"}>
+            <CardContent>
+              <Input
+                id="passphrase"
+                type="password"
+                value={passphrase}
+                onChange={(e) => setPassphrase(e.target.value)}
+                placeholder={t('home.secret.passphrasePlaceholder')}
+                error={error || undefined}
+                typeToggle
+                autoFocus
+              />
+            </CardContent>
+          </Card>
+          <Button type="submit" fullWidth>
             {t('home.secret.decryptButton')}
-          </button>
+          </Button>
         </form>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-lg mx-auto px-4 sm:px-0">
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-        <div className="space-y-1">
-          <h2 className="text-xl font-bold text-black dark:text-zinc-50">{t('home.secret.title')}</h2>
+    <div className={cn("flex flex-col w-full", gapTokens.lg)}>
+      <div className={cn("flex flex-col sm:flex-row sm:justify-between sm:items-center", gapTokens.md)}>
+        <div className={cn("flex flex-col", gapTokens.xs)}>
+          <Header size={2}>{t('home.secret.title')}</Header>
           {secretResponse?.burnAfterRead && (
-            <div className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
+            <div className={cn("flex items-center gap-1.5", colorTokens.danger.text)}>
               <Flame className="w-4 h-4" />
-              <span className="text-sm font-medium">{t('home.secret.burnAfterReadNotice')}</span>
+              <Text size={"small"}>{t('home.secret.burnAfterReadNotice')}</Text>
             </div>
           )}
         </div>
-        <button
-          onClick={handleCopy}
-          className="flex items-center justify-center gap-2 text-sm px-4 py-2 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-950 dark:text-zinc-50 transition-colors active:scale-[0.98]"
-        >
-          {isCopied ? (
-            <>
-              <Check className="w-4 h-4" />
-              {t('home.secret.copied')}
-            </>
-          ) : (
-            <>
-              <Copy className="w-4 h-4" />
-              {t('home.secret.copyButton')}
-            </>
-          )}
-        </button>
+        <CopyButton
+          value={secret || ""}
+          copyLabel={t('home.secret.copyButton')}
+          copiedLabel={t('home.secret.copied')}
+        />
       </div>
-      
+
       <div className="relative">
         {type === 'json-object' ? (
           <JsonObjectSecret secret={secret || ""} />

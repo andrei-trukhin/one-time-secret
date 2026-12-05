@@ -1,12 +1,14 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
+import {DescriptionBlock} from "@/components/atoms";
 
 export function Title() {
   const { t } = useTranslation();
   return (
-    <h1 className="max-w-md text-2xl sm:text-3xl font-semibold leading-tight sm:leading-10 tracking-tight text-black dark:text-zinc-50">
-      {t('home.header.title')}
-    </h1>
+      <DescriptionBlock
+          className={"justify-center text-center"}
+          header={t('home.header.title')}
+          description={t('home.header.subtitle')}/>
   );
 }

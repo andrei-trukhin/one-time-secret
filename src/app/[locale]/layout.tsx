@@ -1,6 +1,13 @@
 import type {Metadata} from "next";
 import "./globals.css";
 import React from "react";
+import {Nunito} from "next/font/google";
+
+const nunito = Nunito({
+  subsets: ['latin'],
+  variable: '--font-nunito',
+  display: 'swap',
+});
 import {I18nProvider} from "@/components/I18nProvider";
 import {Header} from "@/components/Header";
 import {Footer} from "@/components/Footer";
@@ -35,8 +42,8 @@ export default async function RootLayout({
 }>) {
   const { locale } = await params;
   return (
-    <html lang={locale}>
-      <body className="antialiased min-h-screen flex flex-col">
+    <html lang={locale} className={nunito.variable}>
+      <body className="antialiased min-h-screen flex flex-col font-nunito">
         <I18nProvider>
           <Header />
           <main className="grow">

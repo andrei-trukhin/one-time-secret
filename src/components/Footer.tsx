@@ -3,24 +3,33 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {siBuymeacoffee} from "simple-icons";
+import {cn, colorTokens, gapTokens, Text} from "@/components/atoms";
 
 export function Footer() {
     const {t} = useTranslation();
 
     return (
         <footer
-            className="w-full border-t border-zinc-100 bg-white/80 py-8 backdrop-blur-md dark:border-zinc-900 dark:bg-black/80">
+            className={cn(
+                "w-full border-t bg-white/80 py-8 backdrop-blur-md dark:bg-black/80",
+                colorTokens.neutral.divider,
+            )}
+        >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                <div className={cn("flex flex-col items-center justify-between md:flex-row", gapTokens.md)}>
+                    <Text size="small" className={colorTokens.neutral.textMuted}>
                         © {new Date().getFullYear()} One-Time Secret. {t("common.footer.builtBy")}
-                    </p>
-                    <div className="flex items-center gap-6">
+                    </Text>
+                    <div className={cn("flex items-center", gapTokens.xl)}>
                         <a
                             href="https://buymeacoffee.com/andreitrukhin"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-[#FFDD00] dark:text-zinc-400 dark:hover:text-[#FFDD00]"
+                            className={cn(
+                                "flex items-center transition-colors hover:text-[#FFDD00] hover:dark:text-[#FFDD00]",
+                                gapTokens.sm,
+                                colorTokens.neutral.textMuted,
+                            )}
                         >
                             <svg
                                 viewBox="0 0 24 24"
@@ -31,15 +40,15 @@ export function Footer() {
                             >
                                 <path d={siBuymeacoffee.path}/>
                             </svg>
-                            <span>{t("common.footer.buyMeCoffee")}</span>
+                            <Text as="span" size="small" weight="bold">
+                                {t("common.footer.buyMeCoffee")}
+                            </Text>
                         </a>
                     </div>
                 </div>
-                <div className="text-sm text-zinc-600 dark:text-zinc-400">
-                    <span>
-                            v{process.env.NEXT_PUBLIC_APP_VERSION || "-dev"}
-                        </span>
-                </div>
+                <Text size="small" className={colorTokens.neutral.textMuted}>
+                    v{process.env.NEXT_PUBLIC_APP_VERSION || "-dev"}
+                </Text>
             </div>
         </footer>
     );

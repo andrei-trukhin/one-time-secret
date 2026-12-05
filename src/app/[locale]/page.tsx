@@ -1,8 +1,6 @@
-import {OneTimeSecretInput} from "@/components/OneTimeSecretInput";
-import {Title} from "@/components/Title";
-import {Subtitle} from "@/components/Subtitle";
 import {Locale, locales} from "@/config/i18n";
 import {notFound} from "next/navigation";
+import {MainOneSecret} from "@/components/MainOneSecret";
 
 export async function generateStaticParams() {
     return locales.map((locale) => ({ locale }))
@@ -18,20 +16,10 @@ export default async function Home({
         notFound();
     }
     return (
-        <div className="flex min-h-[calc(100vh-64px)] justify-center bg-zinc-50 font-sans dark:bg-black sm:p-8">
-            <main
-                className="flex min-h-[calc(100vh-64px)] w-full max-w-3xl flex-col items-center py-2 px-4 sm:py-4 sm:px-16 bg-white dark:bg-black border-x border-zinc-100 dark:border-zinc-900">
-
-                <div className="flex flex-col items-center gap-8 text-center w-full mt-1 sm:mt-2">
-                    <div className="flex flex-col gap-2 items-center">
-                        <Title />
-                        <Subtitle />
-                    </div>
-
-                    <OneTimeSecretInput />
-                </div>
-
-            </main>
-        </div>
+        <main className="flex w-full">
+            <div className="flex flex-col items-center w-full mx-2 md:mx-0">
+                <MainOneSecret/>
+            </div>
+        </main>
     );
 }

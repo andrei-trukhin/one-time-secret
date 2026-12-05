@@ -51,7 +51,7 @@
       "expirationLabel": "Expiration",
       "burnLabel": "Burn after reading",
       "notBurn": {
-        "recommendation": "It is recommended to enter a passphrase if the secret is not set to burn after reading"
+        "recommendation": "(Passphrase is required if not set)"
       },
       "expirationOptions": {
         "1m": "1 minute",
