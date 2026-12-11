@@ -99,7 +99,7 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange, 
               'flex justify-center'
           )}>
             <Button variant={"ghost"} onClick={() => setShowPassphrase(true)}>
-              Add Passphrase
+              {t('home.share.addPassphrase')}
             </Button>
           </div>
       )}
@@ -111,11 +111,11 @@ export const ShareSecretTab: React.FC<ShareSecretTabProps> = ({ data, onChange, 
                   id="passphrase"
                   label={t('home.share.passphraseLabel')}
                   placeholder={t('home.share.passphrasePlaceholder')}
-                  hint={"Protect your secret with additional passphrase"}
+                  hint={t('home.share.passphraseHint')}
                   type="password"
                   value={data.passphrase || ""}
                   required={passphraseRequired}
-                  error={((passphrase == null || passphrase === '') && passphraseRequired) ? "Passphrase is required" : undefined}
+                  error={((passphrase == null || passphrase === '') && passphraseRequired) ? t('home.share.passphraseRequiredError') : undefined}
                   onChange={(e) => handlePassphraseChange(e.target.value)}
               />
             </CardContent>
