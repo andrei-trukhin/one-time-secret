@@ -15,12 +15,11 @@ export const useCrypto = () => {
   }, []);
 
   const generateUriPart = useCallback((uniqueKey: string, encryptedData: {encryptedMessage: string, key: string}) => {
-    return `${uniqueKey}:${encryptedData.key}`;
+    return { path: uniqueKey, hash: encryptedData.key };
   }, []);
 
-  const parseUriPart = useCallback((uriPart: string) => {
-    const [uniqueKey, key] = uriPart.split(':');
-    return { uniqueKey, key };
+  const parseUriPart = useCallback((pathPart: string, hash: string) => {
+    return { uniqueKey: pathPart, key: hash };
   }, []);
 
   return {

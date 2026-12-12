@@ -53,8 +53,8 @@ export const OneTimeSecretInput: React.FC = () => {
         burnAfterRead: settings.burnAfterReading,
       });
 
-      const uriPart = generateUriPart(uniqueKey, encryptedData);
-      const fullUrl = `${globalThis.location.origin}/secret/${uriPart}`;
+      const { path, hash } = generateUriPart(uniqueKey, encryptedData);
+      const fullUrl = `${globalThis.location.origin}/secret/${path}#${hash}`;
       setGeneratedUrl(fullUrl);
     } catch (err) {
       console.error("Failed to generate secret:", err);

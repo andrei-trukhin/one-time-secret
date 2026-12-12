@@ -33,7 +33,8 @@ export default function SecretDisplay() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const { uniqueKey, key } = parseUriPart(decodeURIComponent(uri));
+  const hash = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
+  const { uniqueKey, key } = parseUriPart(decodeURIComponent(uri), hash);
 
   const fetchSecret = useCallback(async () => {
     setIsLoading(true);
