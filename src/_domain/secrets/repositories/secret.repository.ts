@@ -30,6 +30,16 @@ export interface SecretRepository {
   findByKey(key: string): Promise<Secret | null>;
 
   /**
+   * Atomically finds a burn-after-read secret by key and deletes it in a single operation.
+   * Returns the secret if it existed and had burnAfterRead=true, null otherwise.
+   * This prevents TOCTOU races where concurrent readers both obtain the secret.
+   *
+   * @param key - The unique key of the secret.
+   * @returns A promise that resolves to the Secret entity if found and deleted, or null otherwise.
+   */
+  findByKeyAndDelete(key: string): Promise<Secret | null>;
+
+  /**
    * Deletes a secret from the repository by its unique identifier.
    *
    * @param id - The unique identifier of the secret to delete.

@@ -70,6 +70,13 @@ export class MongoSecretRepository implements SecretRepository {
     return this.mapToEntity(doc);
   }
 
+  async findByKeyAndDelete(key: string): Promise<Secret | null> {
+    const collection = await this.getCollection();
+    const doc = await collection.findOneAndDelete({ key, burnAfterRead: true });
+    if (!doc) return null;
+    return this.mapToEntity(doc);
+  }
+
   async delete(id: string): Promise<void> {
     const collection = await this.getCollection();
     try {

@@ -68,6 +68,16 @@ export class InMemorySecretRepository implements SecretRepository {
         return null;
     }
 
+    async findByKeyAndDelete(key: string): Promise<Secret | null> {
+        for (const [id, secret] of this.secrets.entries()) {
+            if (secret.key === key && secret.burnAfterRead) {
+                this.secrets.delete(id);
+                return secret;
+            }
+        }
+        return null;
+    }
+
     /**
      * Deletes a secret from the in-memory map.
      *

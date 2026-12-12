@@ -12,6 +12,7 @@ describe('ReadSecretUseCase', () => {
       save: jest.fn(),
       findById: jest.fn(),
       findByKey: jest.fn(),
+      findByKeyAndDelete: jest.fn(),
       delete: jest.fn(),
     };
     readSecretUseCase = new ReadSecretUseCase(mockSecretRepository);
@@ -29,6 +30,7 @@ describe('ReadSecretUseCase', () => {
 
   it('should return secret details without id when found', async () => {
     const secret = Secret.create(sampleSecretProps);
+    mockSecretRepository.findByKeyAndDelete.mockResolvedValue(null);
     mockSecretRepository.findByKey.mockResolvedValue(secret);
 
     const result = await readSecretUseCase.execute('key-1');
@@ -45,18 +47,31 @@ describe('ReadSecretUseCase', () => {
     expect(mockSecretRepository.delete).not.toHaveBeenCalled();
   });
 
-  it('should delete secret after reading if burnAfterRead is true', async () => {
+  it('should atomically consume burn-after-read secret via findByKeyAndDelete', async () => {
     const secret = Secret.create({ ...sampleSecretProps, burnAfterRead: true });
-    mockSecretRepository.findByKey.mockResolvedValue(secret);
+    mockSecretRepository.findByKeyAndDelete.mockResolvedValue(secret);
 
-    await readSecretUseCase.execute('key-1');
+    const result = await readSecretUseCase.execute('key-1');
 
-    expect(mockSecretRepository.delete).toHaveBeenCalledWith('id-1');
+    expect(mockSecretRepository.findByKeyAndDelete).toHaveBeenCalledWith('key-1');
+    expect(mockSecretRepository.findByKey).not.toHaveBeenCalled();
+    expect(mockSecretRepository.delete).not.toHaveBeenCalled();
+    expect(result.burnAfterRead).toBe(true);
   });
 
-  it('should throw SecretNotFoundError if secret is not found', async () => {
+  it('should throw SecretNotFoundError when findByKeyAndDelete and findByKey both return null', async () => {
+    mockSecretRepository.findByKeyAndDelete.mockResolvedValue(null);
     mockSecretRepository.findByKey.mockResolvedValue(null);
 
     await expect(readSecretUseCase.execute('non-existent')).rejects.toThrow(SecretNotFoundError);
+  });
+
+  it('should throw SecretNotFoundError when burn-after-read secret was already consumed by a concurrent request', async () => {
+    // Simulates: findByKeyAndDelete returns null (concurrent request won the race)
+    // and findByKey also returns null (document was deleted)
+    mockSecretRepository.findByKeyAndDelete.mockResolvedValue(null);
+    mockSecretRepository.findByKey.mockResolvedValue(null);
+
+    await expect(readSecretUseCase.execute('key-1')).rejects.toThrow(SecretNotFoundError);
   });
 });

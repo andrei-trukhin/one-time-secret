@@ -19,14 +19,13 @@ export class ReadSecretUseCase {
      * @returns A promise that resolves to the secret details without the ID.
      */
     async execute(key: string): Promise<ReadSecretResponse> {
-        const secret = await this.secretRepository.findByKey(key);
+        // Atomically consume burn-after-read secrets to prevent concurrent readers
+        // from both receiving the secret before either delete completes (TOCTOU).
+        const burnSecret = await this.secretRepository.findByKeyAndDelete(key);
+        const secret = burnSecret ?? await this.secretRepository.findByKey(key);
 
         if (!secret) {
             throw new SecretNotFoundError(key);
-        }
-
-        if (secret.burnAfterRead && secret.id) {
-            await this.secretRepository.delete(secret.id);
         }
 
         return {

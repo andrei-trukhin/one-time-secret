@@ -14,6 +14,7 @@ describe('MongoSecretRepository', () => {
       insertOne: jest.fn(),
       updateOne: jest.fn(),
       findOne: jest.fn(),
+      findOneAndDelete: jest.fn(),
       deleteOne: jest.fn(),
     } as unknown as jest.Mocked<Collection<SecretDocument>>;
 
@@ -118,6 +119,37 @@ describe('MongoSecretRepository', () => {
       expect(result).toBeDefined();
       expect(result?.key).toBe('test-key');
       expect(mockCollection.findOne).toHaveBeenCalledWith({ key: 'test-key' });
+    });
+  });
+
+  describe('findByKeyAndDelete', () => {
+    it('should return secret when burn-after-read document is found and deleted', async () => {
+      const id = new ObjectId();
+      const doc: SecretDocument & { _id: ObjectId } = {
+        _id: id,
+        key: 'burn-key',
+        type: 'plain-text',
+        encryptedSecret: 'encrypted',
+        expirationDate: new Date(),
+        createdAt: new Date(),
+        burnAfterRead: true,
+      };
+
+      (mockCollection.findOneAndDelete as jest.Mock).mockResolvedValue(doc);
+
+      const result = await repository.findByKeyAndDelete('burn-key');
+
+      expect(result).toBeDefined();
+      expect(result?.key).toBe('burn-key');
+      expect(mockCollection.findOneAndDelete).toHaveBeenCalledWith({ key: 'burn-key', burnAfterRead: true });
+    });
+
+    it('should return null when no burn-after-read document matches', async () => {
+      (mockCollection.findOneAndDelete as jest.Mock).mockResolvedValue(null);
+
+      const result = await repository.findByKeyAndDelete('some-key');
+
+      expect(result).toBeNull();
     });
   });
 
