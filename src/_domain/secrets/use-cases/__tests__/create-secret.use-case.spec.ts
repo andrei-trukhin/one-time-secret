@@ -11,6 +11,7 @@ describe('CreateSecretUseCase', () => {
       save: jest.fn(),
       findById: jest.fn(),
       findByKey: jest.fn(),
+      findByKeyAndDelete: jest.fn(),
       delete: jest.fn(),
     };
     createSecretUseCase = new CreateSecretUseCase(mockSecretRepository);
