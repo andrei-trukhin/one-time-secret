@@ -13,12 +13,28 @@ export async function POST(request: Request) {
       );
     }
 
+    const MAX_EXPIRATION_DAYS = 30;
+
     let expirationDate: Date | undefined;
     if (body.expirationDate) {
       expirationDate = new Date(body.expirationDate);
       if (Number.isNaN(expirationDate.getTime())) {
         return NextResponse.json(
           { error: 'Invalid expiration date' },
+          { status: 400 }
+        );
+      }
+      const now = new Date();
+      if (expirationDate <= now) {
+        return NextResponse.json(
+          { error: 'Expiration date must be in the future' },
+          { status: 400 }
+        );
+      }
+      const maxExpiration = new Date(now.getTime() + MAX_EXPIRATION_DAYS * 24 * 60 * 60 * 1000);
+      if (expirationDate > maxExpiration) {
+        return NextResponse.json(
+          { error: `Expiration date cannot exceed ${MAX_EXPIRATION_DAYS} days from now` },
           { status: 400 }
         );
       }
