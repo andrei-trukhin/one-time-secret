@@ -1,6 +1,6 @@
 "use client";
 
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {useCrypto} from "@/app/_hooks/useCrypto";
 import {apiService} from "@/lib/http.service";
 import {useParams} from "next/navigation";
@@ -21,6 +21,8 @@ interface SecretResponse {
 
 export default function SecretDisplay() {
   const { t } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
   const params = useParams();
   const uri = params.uri as string;
   const { parseUriPart, decrypt } = useCrypto();
@@ -43,7 +45,7 @@ export default function SecretDisplay() {
       const data = await apiService.fetch(`/api/v1/secret/key/${uniqueKey}`);
       if (!data.ok) {
         if (data.status === 404) {
-          setError(t('home.secret.notFound'));
+          setError(tRef.current('home.secret.notFound'));
           setIsLoading(false);
           return;
         }
@@ -53,11 +55,11 @@ export default function SecretDisplay() {
       return secretResponse;
     } catch (err) {
       console.error(err);
-      setError(t('home.secret.notFound'));
+      setError(tRef.current('home.secret.notFound'));
     } finally {
       setIsLoading(false);
     }
-  }, [uniqueKey, t]);
+  }, [uniqueKey]);
 
   const decryptSecret = useCallback(async (providedPassphrase?: string) => {
     if (secretResponse) {
@@ -69,11 +71,11 @@ export default function SecretDisplay() {
         console.info('Failed to decrypt secret:', (err as Error).message || 'Unknown error');
         setIsLocked(true);
         if (providedPassphrase) {
-          setError(t('home.secret.invalidPassphrase'));
+          setError(tRef.current('home.secret.invalidPassphrase'));
         }
       }
     }
-  }, [secretResponse, key, decrypt, t]);
+  }, [secretResponse, key, decrypt]);
 
   useEffect(() => {
     fetchSecret().then((data) => {
