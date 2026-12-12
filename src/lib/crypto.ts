@@ -36,7 +36,7 @@ export async function encrypt(text: string, passphrase?: string): Promise<Encryp
   let encryptionKey: Buffer;
 
   if (passphrase) {
-    encryptionKey = await pbkdf2(passphrase, masterKey, ITERATIONS, KEY_LENGTH, 'sha512');
+    encryptionKey = await pbkdf2(passphrase, Buffer.concat([masterKey, salt]), ITERATIONS, KEY_LENGTH, 'sha512');
   } else {
     encryptionKey = masterKey;
   }
@@ -46,8 +46,6 @@ export async function encrypt(text: string, passphrase?: string): Promise<Encryp
   encrypted += cipher.final('hex');
   const authTag = cipher.getAuthTag().toString('hex');
 
-  // The output format: iv:salt:authTag:encryptedMessage
-  // We need to return the masterKey used as well
   const encryptedMessage = `${iv.toString('hex')}:${salt.toString('hex')}:${authTag}:${encrypted}`;
   
   return {
@@ -65,18 +63,19 @@ export async function encrypt(text: string, passphrase?: string): Promise<Encryp
  */
 export async function decrypt(encryptedData: string, keyHex: string, passphrase?: string): Promise<string> {
   const [ivHex, saltHex, authTagHex, encrypted] = encryptedData.split(':');
-  
+
   if (!ivHex || !saltHex || !authTagHex || !encrypted) {
     throw new Error('Invalid encrypted data format');
   }
 
   const iv = Buffer.from(ivHex, 'hex');
+  const salt = Buffer.from(saltHex, 'hex');
   const authTag = Buffer.from(authTagHex, 'hex');
   const masterKey = Buffer.from(keyHex, 'hex');
   let encryptionKey: Buffer;
 
   if (passphrase) {
-    encryptionKey = await pbkdf2(passphrase, masterKey, ITERATIONS, KEY_LENGTH, 'sha512');
+    encryptionKey = await pbkdf2(passphrase, Buffer.concat([masterKey, salt]), ITERATIONS, KEY_LENGTH, 'sha512');
   } else {
     encryptionKey = masterKey;
   }
