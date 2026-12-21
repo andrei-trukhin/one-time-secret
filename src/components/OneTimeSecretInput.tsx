@@ -79,7 +79,7 @@ export const OneTimeSecretInput: React.FC = () => {
     <div className={cn(
         "flex flex-col w-full"
     )}>
-      {!generatedUrl && (
+      {!isLoading && !generatedUrl && (
         <div className="flex flex-col gap-8">
           <ShareSecretTab
               data={secretData}
