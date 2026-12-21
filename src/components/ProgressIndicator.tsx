@@ -1,11 +1,14 @@
 import React, {useEffect, useRef, useState} from "react";
-import {useTranslation} from "react-i18next";
 import {ProgressBar} from "@/components/ProgressBar";
 import {Card, CardContent, cn, colorTokens, DescriptionBlock, gapTokens, Text} from "@/components/atoms";
 
-export interface ProgressGeneratingUrlProps {
+export interface ProgressIndicatorProps {
     onProgressCompleted: () => void;
     doFinishProgress?: boolean;
+    inProgressLabel: string;
+    finalizingLabel: string;
+    infoHeader: string;
+    infoDescription: string;
 }
 
 const STOP_ON_PROGRESS_IF_NOT_READY = 94;
@@ -20,13 +23,16 @@ const FINISH_STEP = 3;
 const randomBetween = (min: number, max: number) =>
     Math.floor(Math.random() * (max - min + 1)) + min;
 
-export const ProgressGeneratingUrl: ({onProgressCompleted, doFinishProgress}: ProgressGeneratingUrlProps) => React.JSX.Element =
+export const ProgressIndicator: (props: ProgressIndicatorProps) => React.JSX.Element =
     ({
          onProgressCompleted,
-         doFinishProgress
-     }: ProgressGeneratingUrlProps) => {
+         doFinishProgress,
+         inProgressLabel,
+         finalizingLabel,
+         infoHeader,
+         infoDescription,
+     }: ProgressIndicatorProps) => {
 
-        const {t} = useTranslation();
         const [currentProgress, setCurrentProgress] = useState(0);
         const completedRef = useRef(false);
 
@@ -77,8 +83,6 @@ export const ProgressGeneratingUrl: ({onProgressCompleted, doFinishProgress}: Pr
             return () => clearInterval(intervalId);
         }, [doFinishProgress, onProgressCompleted]);
 
-
-
         return (
             <div className={cn(
                 'flex flex-col',
@@ -103,7 +107,7 @@ export const ProgressGeneratingUrl: ({onProgressCompleted, doFinishProgress}: Pr
                                 'text-center'
                             )}
                             size={"small"}>
-                            {doFinishProgress ? t('home.share.progress.finalizing') : t('home.share.progress.encrypting')}
+                            {doFinishProgress ? finalizingLabel : inProgressLabel}
                         </Text>
                     </div>
                 </div>
@@ -112,8 +116,8 @@ export const ProgressGeneratingUrl: ({onProgressCompleted, doFinishProgress}: Pr
                     <CardContent>
                         <DescriptionBlock
                             variant={"small"}
-                            header={t('home.share.progress.almostThere')}
-                            description={t('home.share.progress.almostThereDescription')}/>
+                            header={infoHeader}
+                            description={infoDescription}/>
                     </CardContent>
                 </Card>
             </div>

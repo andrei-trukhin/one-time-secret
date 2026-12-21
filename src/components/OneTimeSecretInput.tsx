@@ -10,8 +10,8 @@ import {useCrypto} from "@/app/_hooks/useCrypto";
 import {useExpiration} from "@/app/_hooks/useExpiration";
 import {apiService} from "@/lib/http.service";
 import {useTranslation} from "react-i18next";
-import {blockSpacing, Button, Card, cn, DescriptionBlock, gapTokens, Text} from "@/components/atoms";
-import {ProgressGeneratingUrl} from "@/components/ProgressGeneratingUrl";
+import {blockSpacing, Button, cn, gapTokens} from "@/components/atoms";
+import {ProgressIndicator} from "@/components/ProgressIndicator";
 
 export const OneTimeSecretInput: React.FC = () => {
   const { t } = useTranslation();
@@ -108,9 +108,16 @@ export const OneTimeSecretInput: React.FC = () => {
               gapTokens.sm,
               blockSpacing.sm
           )}>
-            <ProgressGeneratingUrl onProgressCompleted={() => {
-              handleProgressFinished()
-            }} doFinishProgress={generatedUrl != null}/>
+            <ProgressIndicator
+                onProgressCompleted={() => {
+                  handleProgressFinished()
+                }}
+                doFinishProgress={generatedUrl != null}
+                inProgressLabel={t('home.share.progress.encrypting')}
+                finalizingLabel={t('home.share.progress.finalizing')}
+                infoHeader={t('home.share.progress.almostThere')}
+                infoDescription={t('home.share.progress.almostThereDescription')}
+            />
           </div>
       )}
 
