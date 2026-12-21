@@ -83,7 +83,13 @@
       "copyButton": "Copy to clipboard",
       "copied": "Copied!",
       "invalidPassphrase": "Invalid passphrase. Please try again.",
-      "burnAfterReadNotice": "This secret will be burned after reading."
+      "burnAfterReadNotice": "This secret will be burned after reading.",
+      "progress": {
+        "decrypting": "Decrypting Secret",
+        "finalizing": "Finalizing secret",
+        "almostThere": "Almost there",
+        "almostThereDescription": "Secret is being decrypted in your browser"
+      }
     }
   },
   "notFound": {

@@ -83,7 +83,13 @@
       "copyButton": "Copiar al portapapeles",
       "copied": "¡Copiado!",
       "invalidPassphrase": "Frase de contraseña no válida. Por favor, inténtalo de nuevo.",
-      "burnAfterReadNotice": "Este secreto se quemará después de leerlo."
+      "burnAfterReadNotice": "Este secreto se quemará después de leerlo.",
+      "progress": {
+        "decrypting": "Descifrando el secreto",
+        "finalizing": "Finalizando secreto",
+        "almostThere": "Casi listo",
+        "almostThereDescription": "El secreto se está descifrando en tu navegador"
+      }
     }
   },
   "notFound": {

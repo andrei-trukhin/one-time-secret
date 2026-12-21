@@ -83,7 +83,13 @@
       "copyButton": "Копировать в буфер",
       "copied": "Скопировано!",
       "invalidPassphrase": "Неверная парольная фраза. Пожалуйста, попробуйте снова.",
-      "burnAfterReadNotice": "Этот секрет будет удален после прочтения."
+      "burnAfterReadNotice": "Этот секрет будет удален после прочтения.",
+      "progress": {
+        "decrypting": "Расшифровка секрета",
+        "finalizing": "Завершение расшифровки",
+        "almostThere": "Почти готово",
+        "almostThereDescription": "Секрет расшифровывается в вашем браузере"
+      }
     }
   },
   "notFound": {

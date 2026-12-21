@@ -83,7 +83,13 @@
       "copyButton": "In die Zwischenablage kopieren",
       "copied": "Kopiert!",
       "invalidPassphrase": "Ungültiges Passwort. Bitte versuchen Sie es erneut.",
-      "burnAfterReadNotice": "Dieses Geheimnis wird nach dem Lesen verbrannt."
+      "burnAfterReadNotice": "Dieses Geheimnis wird nach dem Lesen verbrannt.",
+      "progress": {
+        "decrypting": "Geheimnis wird entschlüsselt",
+        "finalizing": "Geheimnis wird finalisiert",
+        "almostThere": "Fast geschafft",
+        "almostThereDescription": "Das Geheimnis wird in Ihrem Browser entschlüsselt"
+      }
     }
   },
   "notFound": {

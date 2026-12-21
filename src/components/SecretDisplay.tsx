@@ -10,8 +10,8 @@ import {JsonObjectSecret} from "@/components/JsonObjectSecret";
 import {PlainTextSecret} from "@/components/PlainTextSecret";
 import {ErrorDisplay} from "@/components/ErrorDisplay";
 import {SecretNotFound} from "@/components/SecretNotFound";
-import {LoadingDisplay} from "@/components/LoadingDisplay";
-import {Button, Card, CardContent, cn, colorTokens, CopyButton, gapTokens, Header, Input, Text} from "@/components/atoms";
+import {ProgressIndicator} from "@/components/ProgressIndicator";
+import {blockSpacing, Button, Card, CardContent, cn, colorTokens, CopyButton, gapTokens, Header, Input, Text} from "@/components/atoms";
 
 interface SecretResponse {
   type: 'plain-text' | 'json-object';
@@ -34,6 +34,7 @@ export default function SecretDisplay() {
   const [isLocked, setIsLocked] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isProgressFinished, setIsProgressFinished] = useState(false);
 
   const hash = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
   const { uniqueKey, key } = parseUriPart(decodeURIComponent(uri), hash);
@@ -92,13 +93,7 @@ export default function SecretDisplay() {
     decryptSecret(passphrase);
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center w-full grow min-h-100">
-        <LoadingDisplay />
-      </div>
-    );
-  }
+  const isDecryptionDone = !isLoading && (secret !== null || isLocked);
 
   if (error && !isLocked) {
     if (error === t('home.secret.notFound')) {
@@ -112,6 +107,25 @@ export default function SecretDisplay() {
         <div className="flex flex-col items-center justify-center w-full">
           <ErrorDisplay message={error}/>
         </div>
+    );
+  }
+
+  if (!isProgressFinished) {
+    return (
+      <div className={cn(
+        'flex flex-col',
+        gapTokens.sm,
+        blockSpacing.sm
+      )}>
+        <ProgressIndicator
+          onProgressCompleted={() => setIsProgressFinished(true)}
+          doFinishProgress={isDecryptionDone}
+          inProgressLabel={t('home.secret.progress.decrypting')}
+          finalizingLabel={t('home.secret.progress.finalizing')}
+          infoHeader={t('home.secret.progress.almostThere')}
+          infoDescription={t('home.secret.progress.almostThereDescription')}
+        />
+      </div>
     );
   }
 

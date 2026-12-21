@@ -83,7 +83,13 @@
       "copyButton": "Copier dans le presse-papiers",
       "copied": "Copié !",
       "invalidPassphrase": "Phrase de passe invalide. Veuillez réessayer.",
-      "burnAfterReadNotice": "Ce secret sera brûlé après lecture."
+      "burnAfterReadNotice": "Ce secret sera brûlé après lecture.",
+      "progress": {
+        "decrypting": "Déchiffrement du secret",
+        "finalizing": "Finalisation du secret",
+        "almostThere": "Presque terminé",
+        "almostThereDescription": "Le secret est en cours de déchiffrement dans votre navigateur"
+      }
     }
   },
   "notFound": {
