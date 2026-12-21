@@ -48,7 +48,15 @@
       "removeLabel": "Eliminar",
       "copyLabel": "Copiar",
       "copiedLabel": "Copiado",
-      "newSecretButton": "Generar Nuevo Secreto"
+      "newSecretButton": "Generar Nuevo Secreto",
+      "linkSafetyTitle": "Mantén este enlace en privado",
+      "linkSafetyDescription": "Cualquiera que tenga este enlace podrá leer tu secreto. Compártelo solo por canales de confianza y evita los acortadores de URL, que pueden registrar o exponer el enlace.",
+      "progress": {
+        "encrypting": "Cifrando el secreto",
+        "finalizing": "Finalizando enlace seguro",
+        "almostThere": "Casi listo",
+        "almostThereDescription": "El secreto se está cifrando en tu navegador"
+      }
     },
     "settings": {
       "expirationLabel": "Expiración",

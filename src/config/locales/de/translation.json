@@ -48,7 +48,15 @@
       "removeLabel": "Entfernen",
       "copyLabel": "Kopieren",
       "copiedLabel": "Kopiert",
-      "newSecretButton": "Neues Geheimnis generieren"
+      "newSecretButton": "Neues Geheimnis generieren",
+      "linkSafetyTitle": "Bewahren Sie diesen Link privat auf",
+      "linkSafetyDescription": "Jeder mit diesem Link kann Ihr Geheimnis lesen. Teilen Sie ihn nur über vertrauenswürdige Kanäle und verzichten Sie auf URL-Shortener - diese können den Link protokollieren oder offenlegen.",
+      "progress": {
+        "encrypting": "Geheimnis wird verschlüsselt",
+        "finalizing": "Sicherer Link wird finalisiert",
+        "almostThere": "Fast geschafft",
+        "almostThereDescription": "Das Geheimnis wird in Ihrem Browser verschlüsselt"
+      }
     },
     "settings": {
       "expirationLabel": "Ablauf",

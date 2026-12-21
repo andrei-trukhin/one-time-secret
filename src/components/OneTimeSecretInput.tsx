@@ -10,7 +10,8 @@ import {useCrypto} from "@/app/_hooks/useCrypto";
 import {useExpiration} from "@/app/_hooks/useExpiration";
 import {apiService} from "@/lib/http.service";
 import {useTranslation} from "react-i18next";
-import {Button, cn} from "@/components/atoms";
+import {blockSpacing, Button, Card, cn, DescriptionBlock, gapTokens, Text} from "@/components/atoms";
+import {ProgressGeneratingUrl} from "@/components/ProgressGeneratingUrl";
 
 export const OneTimeSecretInput: React.FC = () => {
   const { t } = useTranslation();
@@ -59,10 +60,13 @@ export const OneTimeSecretInput: React.FC = () => {
     } catch (err) {
       console.error("Failed to generate secret:", err);
       setError(err instanceof Error ? err.message : 'An unexpected error occurred');
-    } finally {
       setIsLoading(false);
     }
   };
+
+  const handleProgressFinished = () => {
+    setIsLoading(false);
+  }
 
   const handleReset = () => {
     setGeneratedUrl(null);
@@ -97,7 +101,20 @@ export const OneTimeSecretInput: React.FC = () => {
           </div>
         </div>
       )}
-      {generatedUrl && (
+
+      {isLoading && (
+          <div className={cn(
+              'flex flex-col',
+              gapTokens.sm,
+              blockSpacing.sm
+          )}>
+            <ProgressGeneratingUrl onProgressCompleted={() => {
+              handleProgressFinished()
+            }} doFinishProgress={generatedUrl != null}/>
+          </div>
+      )}
+
+      {!isLoading && generatedUrl && (
         <GeneratedUrl
           url={generatedUrl}
           onNewSecret={handleReset}

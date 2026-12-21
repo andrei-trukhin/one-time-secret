@@ -2,7 +2,7 @@
 
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {Button, Card, CardContent, cn, CopyButton, Text} from "@/components/atoms";
+import {Button, Card, CardContent, cn, CopyButton, DescriptionBlock, Text} from "@/components/atoms";
 
 interface GeneratedUrlProps {
   url: string;
@@ -38,6 +38,16 @@ export const GeneratedUrl: React.FC<GeneratedUrlProps> = ({
         </div>
 
       </div>
+
+      <Card variant={"subtle"}>
+        <CardContent>
+          <DescriptionBlock
+              variant={"small"}
+              header={t('home.share.linkSafetyTitle')}
+              description={t('home.share.linkSafetyDescription')}/>
+        </CardContent>
+      </Card>
+
       {onNewSecret && (
           <div className={cn(
               'flex justify-center w-full'
