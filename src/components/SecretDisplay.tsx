@@ -1,8 +1,7 @@
 "use client";
 
-import {useCallback, useEffect, useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {useCrypto} from "@/app/_hooks/useCrypto";
-import {apiService} from "@/lib/http.service";
 import {useParams} from "next/navigation";
 import {Flame} from "lucide-react";
 import {useTranslation} from "react-i18next";
@@ -11,86 +10,68 @@ import {PlainTextSecret} from "@/components/PlainTextSecret";
 import {ErrorDisplay} from "@/components/ErrorDisplay";
 import {SecretNotFound} from "@/components/SecretNotFound";
 import {ProgressIndicator} from "@/components/ProgressIndicator";
+import {useFetchSecret} from "@/components/SecretFetchProvider";
 import {blockSpacing, Button, Card, CardContent, cn, colorTokens, CopyButton, gapTokens, Header, Input, Text} from "@/components/atoms";
-
-interface SecretResponse {
-  type: 'plain-text' | 'json-object';
-  encryptedSecret: string;
-  burnAfterRead: boolean;
-}
 
 export default function SecretDisplay() {
   const { t } = useTranslation();
   const tRef = useRef(t);
-  tRef.current = t;
+  useEffect(() => {
+    tRef.current = t;
+  }, [t]);
   const params = useParams();
   const uri = params.uri as string;
   const { parseUriPart, decrypt } = useCrypto();
 
-  const [secret, setSecret] = useState<string | null>(null);
-  const [secretResponse, setSecretResponse] = useState<SecretResponse | undefined>(undefined);
-  const [type, setType] = useState<'plain-text' | 'json-object' | null>(null);
-  const [passphrase, setPassphrase] = useState<string>('');
-  const [isLocked, setIsLocked] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isProgressFinished, setIsProgressFinished] = useState(false);
-
   const hash = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
   const { uniqueKey, key } = parseUriPart(decodeURIComponent(uri), hash);
 
-  const fetchSecret = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await apiService.fetch(`/api/v1/secret/key/${uniqueKey}`);
-      if (!data.ok) {
-        if (data.status === 404) {
-          setError(tRef.current('home.secret.notFound'));
-          setIsLoading(false);
-          return;
-        }
-      }
-      const secretResponse: SecretResponse = await data.json();
-      setType(secretResponse.type);
-      return secretResponse;
-    } catch (err) {
-      console.error(err);
-      setError(tRef.current('home.secret.notFound'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [uniqueKey]);
+  const { data: secretResponse, error: fetchError, isLoading } = useFetchSecret(uniqueKey);
 
-  const decryptSecret = useCallback(async (providedPassphrase?: string) => {
-    if (secretResponse) {
+  const [secret, setSecret] = useState<string | null>(null);
+  const [passphrase, setPassphrase] = useState<string>('');
+  const [isLocked, setIsLocked] = useState(false);
+  const [decryptError, setDecryptError] = useState<string | null>(null);
+  const [isProgressFinished, setIsProgressFinished] = useState(false);
+
+  const error = fetchError ?? decryptError;
+  const type = secretResponse?.type ?? null;
+
+  useEffect(() => {
+    if (!secretResponse) return;
+    let cancelled = false;
+    (async () => {
       try {
-        const decrypted = await decrypt(secretResponse.encryptedSecret, key, providedPassphrase);
+        const decrypted = await decrypt(secretResponse.encryptedSecret, key);
+        if (cancelled) return;
+        setSecret(decrypted);
+        setIsLocked(false);
+      } catch (err) {
+        if (cancelled) return;
+        console.info('Failed to decrypt secret:', (err as Error).message || 'Unknown error');
+        setIsLocked(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [secretResponse, key, decrypt]);
+
+  const handleDecrypt = (e: React.FormEvent) => {
+    e.preventDefault();
+    setDecryptError(null);
+    if (!secretResponse) return;
+    (async () => {
+      try {
+        const decrypted = await decrypt(secretResponse.encryptedSecret, key, passphrase);
         setSecret(decrypted);
         setIsLocked(false);
       } catch (err) {
         console.info('Failed to decrypt secret:', (err as Error).message || 'Unknown error');
         setIsLocked(true);
-        if (providedPassphrase) {
-          setError(tRef.current('home.secret.invalidPassphrase'));
-        }
+        setDecryptError(tRef.current('home.secret.invalidPassphrase'));
       }
-    }
-  }, [secretResponse, key, decrypt]);
-
-  useEffect(() => {
-    fetchSecret().then((data) => {
-      setSecretResponse(data);
-    });
-  }, [fetchSecret]);
-
-  useEffect(() => {
-    decryptSecret();
-  }, [decryptSecret, secretResponse]);
-
-  const handleDecrypt = (e: React.FormEvent) => {
-    e.preventDefault();
-    decryptSecret(passphrase);
+    })();
   };
 
   const isDecryptionDone = !isLoading && (secret !== null || isLocked);
